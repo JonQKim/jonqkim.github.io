@@ -1,0 +1,759 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <link rel="canonical" href="https://jonqkim.github.io/Git/0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20%E2%80%94%20%ED%95%98%EB%82%98%EC%9D%98%20%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%8A%94%20Git.html">
+      
+      
+        <meta name="author" content="Jongkyu Kim">
+      
+      <link rel="shortcut icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.1.2, mkdocs-material-6.0.1">
+    
+    
+      
+        <title>0장. 개요 — 하나의 그림으로 보는 Git - Reasoning About Deep Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.38780c08.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.3f72e892.min.css">
+        
+      
+    
+    
+    
+      
+        
+        <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>body,input{font-family:"Roboto",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}code,kbd,pre{font-family:"Roboto Mono",SFMono-Regular,Consolas,Menlo,monospace}</style>
+      
+    
+    
+    
+    
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="none" data-md-color-accent="none">
+      
+  
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#0-git" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid" aria-label="Header">
+    <a href="https://jonqkim.github.io/" title="Reasoning About Deep Learning" class="md-header-nav__button md-logo" aria-label="Reasoning About Deep Learning">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 003-3 3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    <label class="md-header-nav__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header-nav__title" data-md-component="header-title">
+      
+        <div class="md-header-nav__ellipsis">
+          <span class="md-header-nav__topic md-ellipsis">
+            Reasoning About Deep Learning
+          </span>
+          <span class="md-header-nav__topic md-ellipsis">
+            
+              0장. 개요 — 하나의 그림으로 보는 Git
+            
+          </span>
+        </div>
+      
+    </div>
+    
+      <label class="md-header-nav__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" data-md-state="active">
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <button type="reset" class="md-search__icon md-icon" aria-label="Clear" data-md-component="search-reset" tabindex="-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://jonqkim.github.io/" title="Reasoning About Deep Learning" class="md-nav__button md-logo" aria-label="Reasoning About Deep Learning">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 003-3 3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    Reasoning About Deep Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../index.html" title="Home" class="md-nav__link">
+      Home
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../2021-02-07-MAML.html" title="Visualizing MAML with simple losses" class="md-nav__link">
+      Visualizing MAML with simple losses
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../2021-04-11-Dicing%20with%20the%20Unknown.html" title="Dicing with Unknown - KR" class="md-nav__link">
+      Dicing with Unknown - KR
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-4" type="checkbox" id="nav-4">
+    
+    <label class="md-nav__link" for="nav-4">
+      Deep Mind
+      <span class="md-nav__icon md-icon"></span>
+    </label>
+    <nav class="md-nav" aria-label="Deep Mind" data-md-level="1">
+      <label class="md-nav__title" for="nav-4">
+        <span class="md-nav__icon md-icon"></span>
+        Deep Mind
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../Deep%20Mind/2020-09-27-Understanding_Agent_Cooperation.html" title="Understanding Agent Cooperation - KR" class="md-nav__link">
+      Understanding Agent Cooperation - KR
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../Deep%20Mind/2020-11-10-Fast_reinforcmenet_learning_through_the_composition_of_behaviours.html" title="Fast reinforcement learning through the composition of behaviours - KR" class="md-nav__link">
+      Fast reinforcement learning through the composition of behaviours - KR
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-5" type="checkbox" id="nav-5" checked>
+    
+    <label class="md-nav__link" for="nav-5">
+      Git
+      <span class="md-nav__icon md-icon"></span>
+    </label>
+    <nav class="md-nav" aria-label="Git" data-md-level="1">
+      <label class="md-nav__title" for="nav-5">
+        <span class="md-nav__icon md-icon"></span>
+        Git
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active">
+    
+    <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    
+    
+      <label class="md-nav__link md-nav__link--active" for="__toc">
+        0장. 개요 — 하나의 그림으로 보는 Git
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+    
+    <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20%E2%80%94%20%ED%95%98%EB%82%98%EC%9D%98%20%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%8A%94%20Git.html" title="0장. 개요 — 하나의 그림으로 보는 Git" class="md-nav__link md-nav__link--active">
+      0장. 개요 — 하나의 그림으로 보는 Git
+    </a>
+    
+      
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-git" class="md-nav__link">
+    제0장. 개요 — 그림으로 보는 Git
+  </a>
+  
+    <nav class="md-nav" aria-label="제0장. 개요 — 그림으로 보는 Git">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-" class="md-nav__link">
+    0.1 사례 - 전체 작업
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#01-_1" class="md-nav__link">
+    0.1 사례 - 브랜치
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#01-_2" class="md-nav__link">
+    0.1 사례 - 작업별 설명
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02" class="md-nav__link">
+    0.2 목차
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03" class="md-nav__link">
+    0.3 상세 목차
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+    
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="0장. 개요 - 발표용" class="md-nav__link">
+      0장. 개요 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html" title="1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기" class="md-nav__link">
+      1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="1장. 버전 관리 - 발표용" class="md-nav__link">
+      1장. 버전 관리 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html" title="2장. 브랜치 — 작업의 가지를 나눠 담는 이름표" class="md-nav__link">
+      2장. 브랜치 — 작업의 가지를 나눠 담는 이름표
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="2장. 브랜치 - 발표용" class="md-nav__link">
+      2장. 브랜치 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html" title="3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결" class="md-nav__link">
+      3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="3장. 저장소 - 발표용" class="md-nav__link">
+      3장. 저장소 - 발표용
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-git" class="md-nav__link">
+    제0장. 개요 — 그림으로 보는 Git
+  </a>
+  
+    <nav class="md-nav" aria-label="제0장. 개요 — 그림으로 보는 Git">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-" class="md-nav__link">
+    0.1 사례 - 전체 작업
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#01-_1" class="md-nav__link">
+    0.1 사례 - 브랜치
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#01-_2" class="md-nav__link">
+    0.1 사례 - 작업별 설명
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02" class="md-nav__link">
+    0.2 목차
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03" class="md-nav__link">
+    0.3 상세 목차
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content">
+            <article class="md-content__inner md-typeset">
+              
+                
+                
+                  <h1>0장. 개요 — 하나의 그림으로 보는 Git</h1>
+                
+                <h2 id="0-git">제0장. 개요 — 그림으로 보는 Git</h2>
+<blockquote>
+<p>이 책은 Git을 세 장으로 나누어 설명한다. 1장은 내 컴퓨터에서 버전을 만드는 일, 2장은 작업을 브랜치로 나누고 합치는 일, 3장은 원격 저장소와 주고받는 일을 다룬다. 이 장은 세 장의 내용을 하나의 작업 흐름으로 먼저 보여준다. 각 장의 설명은 이 그림의 한 부분을 확대한 것이다.</p>
+</blockquote>
+<h3 id="01-">0.1 사례 - 전체 작업</h3>
+<p>로컬 저장소의 <code>main</code>에서 시작해 기능을 만들고, 원격에 올리기까지의 흐름이다.</p>
+<div class="mermaid">gitGraph
+   commit id: "a1b2"
+   commit id: "c3d4"
+   branch feature/login
+   checkout feature/login
+   commit id: "e5f6" tag: "작업 파일 수정 → add + commit"
+   checkout main
+   merge feature/login id: "b0c1" tag: "merge"
+   branch origin/main
+   checkout main
+   branch remote/main
+   checkout remote/main
+   commit id: "7a8b" tag: "타인"
+   commit id: "9c0d" tag: "타인"
+   checkout main
+   merge remote/main id: "b4e1" tag: "fetch + merge"
+   checkout origin/main
+   commit id: "fetch" tag: "fetch 후 기록"
+   checkout remote/main
+   merge main id: "push" tag: "push"</div>
+
+<p>Git에서 변경사항은 모두 버전으로 관리된다. 그림에서 각 노드가 버전이고, 연속된 수정은 버전의 연결로 표현된다. 가로로 그어진 각 직선은 브랜치를 의미하며, 여러 작업의 병행 진행과 병합을 위해 사용한다. 브랜치는 로컬과 원격에서 각각 진행될 수 있다. 그림에서 <code>main</code>, <code>feature/login</code>, <code>origin/main</code>은 로컬에, <code>remote/main</code>은 원격에 존재한다.</p>
+<h3 id="01-_1">0.1 사례 - 브랜치</h3>
+<p>그림은 위에서부터 <code>main</code>, <code>feature/login</code>, <code>origin/main</code>, <code>remote/main</code> 순으로 표시된다. <code>main</code>과 <code>feature/login</code>은 로컬 저장소의 브랜치, <code>origin/main</code>은 로컬에 fetch한 원격 추적 브랜치, <code>remote/main</code>은 원격 저장소에 실제로 존재하는 <code>main</code> branch를 가리킨다. 세 위치를 구분하면 원격 자체의 이동, 원격 commit을 로컬에 기록하는 fetch, 로컬 <code>main</code>에 합치는 merge, 그리고 원격으로 보내는 push를 하나의 흐름으로 볼 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">브랜치</th>
+<th align="left">의미</th>
+<th align="left">작업</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>main</code></td>
+<td align="left">로컬 저장소의 <code>main</code> 브랜치</td>
+<td align="left">내 작업의 기준이 되는 브랜치</td>
+</tr>
+<tr>
+<td align="left"><code>feature/login</code></td>
+<td align="left">로컬 저장소의 작업용 브랜치</td>
+<td align="left"><code>main</code>에서 갈라져 나온 별도 작업 줄</td>
+</tr>
+<tr>
+<td align="left"><code>origin/main</code></td>
+<td align="left">fetch로 로컬에 기록한 원격 추적 브랜치</td>
+<td align="left">마지막 fetch로 본 원격 위치</td>
+</tr>
+<tr>
+<td align="left"><code>remote/main</code></td>
+<td align="left">원격 저장소에 실제로 존재하는 <code>main</code> branch</td>
+<td align="left">타인의 push가 실제로 쌓이는 위치</td>
+</tr>
+</tbody>
+</table>
+<h3 id="01-_2">0.1 사례 - 작업별 설명</h3>
+<p>그림을 읽는 순서는 다음과 같다.</p>
+<ol>
+<li>로컬 <code>main</code> 브랜치에 <code>a1b2</code>, <code>c3d4</code> commit이 있는 상태에서 시작한다.</li>
+<li>로컬 <code>main</code>에 첫 commit <code>f1a2</code>를 만들고, 그 commit에서 <code>feature/login</code> 브랜치를 분기한다.</li>
+<li><code>feature/login</code>에서 작업 파일을 수정하고, <code>add</code>와 <code>commit</code>으로 그 변경을 commit <code>e5f6</code>으로 만든다.</li>
+<li><code>feature/login</code>을 <code>main</code>의 최신 commit 위로 rebase해 <code>e5f6</code>을 <code>main</code> 뒤에 한 줄로 잇고, <code>main</code>은 fast-forward로 그 위치까지 옮긴다.</li>
+<li>그 사이 다른 사람이 원격 <code>main</code>에 <code>7a8b</code>, <code>9c0d</code>를 올린다. 즉 <code>remote/main</code>의 tip이 이동한다.</li>
+<li><code>fetch</code>로 원격 위치를 로컬 <code>origin/main</code>으로 기록한다. 이때 <code>origin/main</code> 레인이 원격 <code>remote/main</code>의 위치를 가리키도록 이동한다. 그 뒤 <code>merge</code>로 <code>7a8b</code>, <code>9c0d</code>를 <code>main</code>에 합친다. 이때 <code>b4e1</code>이 만들어진다.</li>
+<li><code>push</code>로 <code>b4e1</code>까지 원격에 올린다. 그림에서 이는 <code>main</code>에서 <code>remote/main</code>으로 merge하는 것처럼 표시되며, 실제 push는 원격 branch tip을 <code>b4e1</code>으로 옮기는 것이다.</li>
+</ol>
+<h3 id="02">0.2 목차</h3>
+<p>각 장은 그림의 어느 부분을 설명하는지를 기준으로 나뉜다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">그림의 단계</th>
+<th align="left">다루는 장</th>
+<th align="left">핵심</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">3</td>
+<td align="left"><a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html">1장. 버전 관리</a></td>
+<td align="left">작업 파일의 변경을 commit으로 만든다</td>
+</tr>
+<tr>
+<td align="left">2, 4</td>
+<td align="left"><a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html">2장. 브랜치</a></td>
+<td align="left">작업을 이름표로 나누고 rebase 또는 merge로 합친다</td>
+</tr>
+<tr>
+<td align="left">5~7</td>
+<td align="left"><a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html">3장. 저장소</a></td>
+<td align="left">원격과 로컬의 차이를 fetch, merge, push로 좁힌다</td>
+</tr>
+</tbody>
+</table>
+<p>세 장은 같은 구조를 따른다. 두 기준을 정하고, 둘의 차이를 확인하고, 차이를 좁히는 방법을 설명한다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">장</th>
+<th align="left">두 기준</th>
+<th align="left">차이를 좁히는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">1장</td>
+<td align="left">현재 commit(HEAD)과 내 작업 파일</td>
+<td align="left">commit</td>
+</tr>
+<tr>
+<td align="left">2장</td>
+<td align="left">내 브랜치와 다른 브랜치</td>
+<td align="left">merge, rebase</td>
+</tr>
+<tr>
+<td align="left">3장</td>
+<td align="left">로컬 브랜치와 <code>origin/main</code></td>
+<td align="left">fetch, merge, push</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03">0.3 상세 목차</h3>
+<ul>
+<li><a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html">1장. 버전 관리</a></li>
+<li>1.1 버전과 변경</li>
+<li>1.2 버전 관리 Actions</li>
+<li>1.3 네 줄 요약</li>
+<li><a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html">2장. 브랜치</a></li>
+<li>2.1 브랜치와 HEAD</li>
+<li>2.2 브랜치 Actions</li>
+<li>2.3 네 줄 요약</li>
+<li><a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html">3장. 저장소</a></li>
+<li>3.1 원격 저장소와 로컬 저장소</li>
+<li>3.2 원격 동기화 Actions</li>
+<li>3.3 네 줄 요약</li>
+</ul>
+                
+              
+              
+                
+
+
+  <h2 id="__comments">Comments</h2>
+  <div id="disqus_thread"></div>
+  <script>var disqus_config=function(){this.page.url="https://jonqkim.github.io/Git/0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20%E2%80%94%20%ED%95%98%EB%82%98%EC%9D%98%20%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%8A%94%20Git.html",this.page.identifier="Git/0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20%E2%80%94%20%ED%95%98%EB%82%98%EC%9D%98%20%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%8A%94%20Git.html"};window.addEventListener("load",function(){var e=document,i=e.createElement("script");i.src="//jongkyu-kim.disqus.com/embed.js",i.setAttribute("data-timestamp",+new Date),(e.head||e.body).appendChild(i)})</script>
+
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+        
+<footer class="md-footer">
+  
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid" aria-label="Footer">
+        
+          <a href="../Deep%20Mind/2020-11-10-Fast_reinforcmenet_learning_through_the_composition_of_behaviours.html" title="Fast reinforcement learning through the composition of behaviours - KR" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+            </div>
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Previous
+                </span>
+                Fast reinforcement learning through the composition of behaviours - KR
+              </div>
+            </div>
+          </a>
+        
+        
+          <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="0장. 개요 - 발표용" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Next
+                </span>
+                0장. 개요 - 발표용
+              </div>
+            </div>
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    </div>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    
+      <script src="../assets/javascripts/vendor.77e55a48.min.js"></script>
+      <script src="../assets/javascripts/bundle.aa3f9871.min.js"></script><script id="__lang" type="application/json">{"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing"}</script>
+      
+      <script>
+        app = initialize({
+          base: "..",
+          features: [],
+          search: Object.assign({
+            worker: "../assets/javascripts/worker/search.4ac00218.min.js"
+          }, typeof search !== "undefined" && search)
+        })
+      </script>
+      
+        <script src="../javascripts/config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

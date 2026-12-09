@@ -1,0 +1,1103 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <link rel="canonical" href="https://jonqkim.github.io/Git/2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html">
+      
+      
+        <meta name="author" content="Jongkyu Kim">
+      
+      <link rel="shortcut icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.1.2, mkdocs-material-6.0.1">
+    
+    
+      
+        <title>2장. 브랜치 — 작업의 가지를 나눠 담는 이름표 - Reasoning About Deep Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.38780c08.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.3f72e892.min.css">
+        
+      
+    
+    
+    
+      
+        
+        <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>body,input{font-family:"Roboto",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}code,kbd,pre{font-family:"Roboto Mono",SFMono-Regular,Consolas,Menlo,monospace}</style>
+      
+    
+    
+    
+    
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="none" data-md-color-accent="none">
+      
+  
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid" aria-label="Header">
+    <a href="https://jonqkim.github.io/" title="Reasoning About Deep Learning" class="md-header-nav__button md-logo" aria-label="Reasoning About Deep Learning">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 003-3 3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    <label class="md-header-nav__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header-nav__title" data-md-component="header-title">
+      
+        <div class="md-header-nav__ellipsis">
+          <span class="md-header-nav__topic md-ellipsis">
+            Reasoning About Deep Learning
+          </span>
+          <span class="md-header-nav__topic md-ellipsis">
+            
+              2장. 브랜치 — 작업의 가지를 나눠 담는 이름표
+            
+          </span>
+        </div>
+      
+    </div>
+    
+      <label class="md-header-nav__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" data-md-state="active">
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <button type="reset" class="md-search__icon md-icon" aria-label="Clear" data-md-component="search-reset" tabindex="-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://jonqkim.github.io/" title="Reasoning About Deep Learning" class="md-nav__button md-logo" aria-label="Reasoning About Deep Learning">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 003-3 3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    Reasoning About Deep Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../index.html" title="Home" class="md-nav__link">
+      Home
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../2021-02-07-MAML.html" title="Visualizing MAML with simple losses" class="md-nav__link">
+      Visualizing MAML with simple losses
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../2021-04-11-Dicing%20with%20the%20Unknown.html" title="Dicing with Unknown - KR" class="md-nav__link">
+      Dicing with Unknown - KR
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-4" type="checkbox" id="nav-4">
+    
+    <label class="md-nav__link" for="nav-4">
+      Deep Mind
+      <span class="md-nav__icon md-icon"></span>
+    </label>
+    <nav class="md-nav" aria-label="Deep Mind" data-md-level="1">
+      <label class="md-nav__title" for="nav-4">
+        <span class="md-nav__icon md-icon"></span>
+        Deep Mind
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../Deep%20Mind/2020-09-27-Understanding_Agent_Cooperation.html" title="Understanding Agent Cooperation - KR" class="md-nav__link">
+      Understanding Agent Cooperation - KR
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../Deep%20Mind/2020-11-10-Fast_reinforcmenet_learning_through_the_composition_of_behaviours.html" title="Fast reinforcement learning through the composition of behaviours - KR" class="md-nav__link">
+      Fast reinforcement learning through the composition of behaviours - KR
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-5" type="checkbox" id="nav-5" checked>
+    
+    <label class="md-nav__link" for="nav-5">
+      Git
+      <span class="md-nav__icon md-icon"></span>
+    </label>
+    <nav class="md-nav" aria-label="Git" data-md-level="1">
+      <label class="md-nav__title" for="nav-5">
+        <span class="md-nav__icon md-icon"></span>
+        Git
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20%E2%80%94%20%ED%95%98%EB%82%98%EC%9D%98%20%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%8A%94%20Git.html" title="0장. 개요 — 하나의 그림으로 보는 Git" class="md-nav__link">
+      0장. 개요 — 하나의 그림으로 보는 Git
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="0장. 개요 - 발표용" class="md-nav__link">
+      0장. 개요 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html" title="1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기" class="md-nav__link">
+      1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="1장. 버전 관리 - 발표용" class="md-nav__link">
+      1장. 버전 관리 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active">
+    
+    <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    
+    
+      <label class="md-nav__link md-nav__link--active" for="__toc">
+        2장. 브랜치 — 작업의 가지를 나눠 담는 이름표
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+    
+    <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html" title="2장. 브랜치 — 작업의 가지를 나눠 담는 이름표" class="md-nav__link md-nav__link--active">
+      2장. 브랜치 — 작업의 가지를 나눠 담는 이름표
+    </a>
+    
+      
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    제2장. 브랜치 — 작업을 나눠 담는 이름표
+  </a>
+  
+    <nav class="md-nav" aria-label="제2장. 브랜치 — 작업을 나눠 담는 이름표">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-head" class="md-nav__link">
+    2.1 브랜치와 HEAD
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 브랜치와 HEAD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    버전의 분기와 통합
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    브랜치라는 이름표
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-actions" class="md-nav__link">
+    2.2. 브랜치 Actions
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    2.3 네 줄 요약
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    부록: 원격 추적 브랜치
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detached-head" class="md-nav__link">
+    부록: Detached HEAD
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: Detached HEAD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detached-head_1" class="md-nav__link">
+    Detached HEAD 해결하기
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-refs" class="md-nav__link">
+    Git 내부 구조와 refs 네임스페이스
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worktree" class="md-nav__link">
+    부록: worktree — 작업 공간을 여러 개 두기
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: worktree — 작업 공간을 여러 개 두기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    왜 필요한가
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    주의할 점
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+    
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="2장. 브랜치 - 발표용" class="md-nav__link">
+      2장. 브랜치 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html" title="3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결" class="md-nav__link">
+      3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="3장. 저장소 - 발표용" class="md-nav__link">
+      3장. 저장소 - 발표용
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    제2장. 브랜치 — 작업을 나눠 담는 이름표
+  </a>
+  
+    <nav class="md-nav" aria-label="제2장. 브랜치 — 작업을 나눠 담는 이름표">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-head" class="md-nav__link">
+    2.1 브랜치와 HEAD
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 브랜치와 HEAD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    버전의 분기와 통합
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    브랜치라는 이름표
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-actions" class="md-nav__link">
+    2.2. 브랜치 Actions
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    2.3 네 줄 요약
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    부록: 원격 추적 브랜치
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detached-head" class="md-nav__link">
+    부록: Detached HEAD
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: Detached HEAD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detached-head_1" class="md-nav__link">
+    Detached HEAD 해결하기
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-refs" class="md-nav__link">
+    Git 내부 구조와 refs 네임스페이스
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worktree" class="md-nav__link">
+    부록: worktree — 작업 공간을 여러 개 두기
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: worktree — 작업 공간을 여러 개 두기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    왜 필요한가
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    주의할 점
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content">
+            <article class="md-content__inner md-typeset">
+              
+                
+                
+                  <h1>2장. 브랜치 — 작업의 가지를 나눠 담는 이름표</h1>
+                
+                <h2 id="2">제2장. 브랜치 — 작업을 나눠 담는 이름표</h2>
+<blockquote>
+<p>이 장은 버전 관리의 중요한 두번째 개념인 Git의 <strong>브랜치</strong> 개념을 다룬다. 브랜치는 작업이 섞이지 않게 별도의 작업 공간이 필요할 때 사용한다. 핵심은 단순하다: 브랜치는 코드의 복사본이 아니라 <strong>커밋 그래프 위에 붙이는 이름표</strong>이며, 지금까지 배운 "두 기준의 차이를 좁히는 작업"이 브랜치 사이에서도 그대로 반복된다. 같은 브랜치 개념이 3장의 원격 저장소에서도 그대로 쓰인다.  </p>
+</blockquote>
+<h3 id="21-head">2.1 브랜치와 HEAD</h3>
+<h4 id="_1">버전의 분기와 통합</h4>
+<p>1장에서 살펴본 커밋 그래프는 한 줄로 이어질 수도 있고, 같은 커밋에서 여러 갈래로 나뉠 수도 있다.  </p>
+<p>예를 들어서 게임과 같이 복잡한 프로젝트를 진행할 때 모든 작업을 순차적으로 진행할 수는 없다. 사용자 조작도 손봐야 하고 그래픽 애셋도 변경하고 온라인 기능도 추가해야 하는데 작업 각자가 많은 시간을 요구한다면 이들의 순차적인 수행은 비효율을 야기한다. 따라서 Git 은 브랜치를 이용해서 여러 작업을 병렬 수행하고 나중에 통합하는 편리한 절차를 지원한다.</p>
+<p>미리 이야기하자면 내용을 통합하는 일은 git 의 소관이 아니 코드 작성자의 몫이다. git은 버전을 분기하고 통합하는 절차를 지원하는 도구다. 명확해 보이는 내용은 git이 자동으로 통합하기도 하지만, 이는 기계적인 수행이므로 통합된 코드가 의도대로 동작하는지는 git이 보장하지 않는다.</p>
+<h4 id="_2">브랜치라는 이름표</h4>
+<p>이와 같은 버전의 분기를 commit만으로 관리하기에는 번거로움이 생긴다. 따라서 commit 에 이름을 붙여놓으면 분기하고 통합할 commit 을 사람이 읽을 수 있는 이름으로 지정하여 편하게 수행할 수 없다. 게다가 이 브랜치의 개념은 다음 장에서 다룰 원격 저장소에서도 그대로 사용되면서 git 전체는 하나의 개념으로 통합 관리가 가능해진다.</p>
+<p>재미있는 점은 브랜치는 commit을 가리키는 이름표에 불과하다는 것이다 그래서 브랜치 생성은 <strong>이름표를 하나 만드는</strong> 아주 가벼운 작업이 된다. 1장에서 본 태그는 특정 commit에 고정된 이름표였지만, 브랜치는 commit을 추가할 때마다 새 commit으로 따라 움직이는 이름표다. 그렇게 작은 정보지만 커밋 그래프에서 부모 커밋을 따라갈 수 있기 때문에, 이름표 하나만으로 브랜치의 이력 전체에 도달할 수 있다. </p>
+<p>예를 들어 현재 <code>main</code>브랜치에서 <code>feature/login</code>을 만들면:</p>
+<div class="highlight"><pre><span></span><code>$ git branch feature/login
+$ git log --oneline
+c3c3c3c <span class="o">(</span>HEAD -&gt; main, feature/login<span class="o">)</span> 로그인 화면 기본 구조
+...
+</code></pre></div>
+
+<p>로그 출력에서 두 이름표가 같은 commit 옆에 함께 표시된다. 즉 <code>main</code>과 <code>feature/login</code>이 <strong>같은 commit</strong> 을 가리킨다. </p>
+<p>이후 <code>git switch feature/login</code>으로 전환한 뒤 commit하면 <code>feature/login</code>의 이름표만 새 commit으로 이동하고, <code>main</code>은 C에 남는다:</p>
+<div class="highlight"><pre><span></span><code>A → B → C → D (feature/login, HEAD)
+        └── C   (main)
+</code></pre></div>
+
+<p>1장에서 <code>git log</code>로 한 이력의 commit을 확인했다. 브랜치가 갈라지고 다시 합쳐진 모습은 <code>--graph</code>를 붙여 보면 commit 사이의 부모 관계로 드러난다. <code>--all</code>은 현재 branch 밖의 이력도 포함한다.</p>
+<div class="highlight"><pre><span></span><code>git log --oneline --graph --all
+</code></pre></div>
+
+<p>예를 들어 <code>main</code>에서 <code>feature/login</code>을 만들고, 양쪽에서 각각 commit한 뒤 feature를 merge했다면 다음처럼 나타난다:</p>
+<div class="highlight"><pre><span></span><code>*   f6a7b8c (HEAD -&gt; main) Merge branch &#39;feature/login&#39;
+|\
+| * d4e5f6a (feature/login) 로그인 화면 추가
+* | b2c3d4e 로그인 API 연결
+|/
+* a1b2c3d 최초 commit
+</code></pre></div>
+
+<p>두 선은 <code>a1b2c3d</code>에서 갈라져 서로 다른 commit을 지나고, merge commit <code>f6a7b8c</code>에서 다시 합쳐진다. 즉 그래프는 branch라는 별도 복사본을 그리는 것이 아니라, commit들의 부모 연결과 이름표가 가리키는 위치를 보여준다. <code>--graph</code>만으로 저장소의 모든 branch가 항상 나타나는 것은 아니므로, 여기서는 여러 branch 이력을 함께 보기 위해 <code>--all</code>을 사용한다.</p>
+<p><strong>HEAD와 현재 브랜치.</strong> attached 상태에서 <code>HEAD</code>는 현재 브랜치 이름을 가리키고, 그 브랜치 이름은 하나의 commit, 즉 branch tip을 가리킨다. 따라서 HEAD가 보는 현재 commit은 현재 브랜치의 tip이다. 여기서 "최신"은 생성 시각이 가장 늦다는 뜻이 아니라, 해당 브랜치 이름이 현재 가리키는 끝 commit을 뜻한다.</p>
+<div class="highlight"><pre><span></span><code>HEAD → feature/login → C (tip)
+        main ─────────→ C (tip)
+</code></pre></div>
+
+<p><code>git commit</code>을 하면 HEAD가 다른 브랜치로 바뀌는 것이 아니라, <strong>현재 브랜치 이름이 새 commit을 가리키도록 이동한다.</strong> HEAD는 계속 그 브랜치를 가리키므로 새 commit을 기준으로 보게 된다. 다른 브랜치 이름은 그대로다. <code>git reset &lt;SHA&gt;</code>도 attached 상태에서는 같은 브랜치 이름이 가리키는 tip을 옮기지만, 지정한 SHA가 과거 commit일 수도 있다.</p>
+<div class="highlight"><pre><span></span><code>commit 후:
+HEAD → feature/login → D
+        main ─────────→ C
+
+A → B → C → D
+</code></pre></div>
+
+<blockquote>
+<p><strong>브랜치 사이의 차이 = 내 브랜치에만 있는 commit − 다른 브랜치에만 있는 commit</strong></p>
+</blockquote>
+<p>두 기준(내 브랜치, 다른 브랜치)의 차이가 생기면, 좁히는 작업이 필요하다. 비교 결과는 3장의 원격과 동일한 넷 중 하나다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">비교 결과</th>
+<th align="left">비교로 다시 쓰면</th>
+<th align="left">해야 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">같음</td>
+<td align="left">모든 commit이 양쪽에 존재</td>
+<td align="left">할 일 없음</td>
+</tr>
+<tr>
+<td align="left">내가 앞섬</td>
+<td align="left">내 브랜치에만 있는 commit</td>
+<td align="left">merge는 필요 없음 (다른 브랜치가 필요하면 병합)</td>
+</tr>
+<tr>
+<td align="left">상대가 앞섬</td>
+<td align="left">다른 브랜치에만 있는 commit</td>
+<td align="left"><code>merge</code> (fast-forward)</td>
+</tr>
+<tr>
+<td align="left">갈라짐</td>
+<td align="left">양쪽에 서로 없는 commit</td>
+<td align="left"><code>merge</code> (새 commit)</td>
+</tr>
+</tbody>
+</table>
+<p>두 브랜치의 차이를 좁히는 방법은 두 가지다. 하나는 <strong>merge</strong>로, 두 갈래를 합치는 새 commit을 만든다. 다른 하나는 <strong>rebase</strong>로, 내 commit을 상대 브랜치의 끝 위로 옮겨 다시 붙인다. 두 방법은 결과의 모양이 다르다. merge는 갈라진 이력을 그대로 남기고, rebase는 이력을 한 줄로 다시 쓴다. 어느 쪽이든 브랜치 이름표가 가리키는 commit이 바뀌지만, 이미 만들어진 commit은 수정되지 않는다.</p>
+<p>3장에서 다룰 <code>origin/main</code>도 commit을 가리키는 이름표다. 정확히는 <strong>원격 추적 브랜치</strong>로, 원격 브랜치의 위치를 내 로컬에 기록해 둔다. 따라서 3장의 원격 동기화에서도 이 장에서 배운 브랜치와 merge 개념을 그대로 활용한다. 여기서는 같은 저장소 안에서 브랜치를 나누어 작업한다는 점을 익힌다. 브랜치에서 갈라짐은 작업을 나누기 위한 의도적인 설계다.</p>
+<h3 id="22-actions">2.2. 브랜치 Actions</h3>
+<p><strong>생성+이동 — <code>git switch -c &lt;이름&gt;</code>.</strong> 현재 commit에 새 브랜치 이름표를 만들고, HEAD가 그 브랜치를 가리키도록 전환한다. 이름표만 추가하므로 파일 내용은 그대로다.</p>
+<p><strong>이동 — <code>git switch &lt;이름&gt;</code>.</strong> HEAD가 가리키는 브랜치를 바꾼다. <code>reset</code>은 현재 기준을 다른 commit으로 옮기는 명령이고, <code>switch</code>는 작업할 브랜치를 전환하는 명령이다. commit되지 않은 변경을 덮어써야 하는 상황에서는 <code>switch</code>가 전환을 거부하는 안전장치가 있다.</p>
+<p>명령마다 움직이는 대상이 다르다. 각 명령이 HEAD와 브랜치 이름표 중 무엇을 옮기는지 보면 차이가 분명해진다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">명령</th>
+<th align="left">HEAD</th>
+<th align="left">브랜치 이름표</th>
+<th align="left">작업 파일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>git commit</code></td>
+<td align="left">그대로 <code>main</code>을 가리킴</td>
+<td align="left"><code>main</code>이 새 commit으로 이동</td>
+<td align="left">그대로</td>
+</tr>
+<tr>
+<td align="left"><code>git reset --soft &lt;SHA&gt;</code></td>
+<td align="left">그대로 <code>main</code>을 가리킴</td>
+<td align="left"><code>main</code>이 <code>&lt;SHA&gt;</code>로 이동</td>
+<td align="left">그대로</td>
+</tr>
+<tr>
+<td align="left"><code>git switch feature</code></td>
+<td align="left"><code>feature</code>를 가리키도록 변경</td>
+<td align="left">변화 없음</td>
+<td align="left"><code>feature</code>의 내용으로 교체</td>
+</tr>
+<tr>
+<td align="left"><code>git checkout &lt;SHA&gt;</code></td>
+<td align="left">브랜치를 거치지 않고 <code>&lt;SHA&gt;</code>를 직접 가리킴 (detached)</td>
+<td align="left">변화 없음</td>
+<td align="left"><code>&lt;SHA&gt;</code>의 내용으로 교체</td>
+</tr>
+</tbody>
+</table>
+<p>같은 "이동"이어도 <code>reset</code>은 <strong>브랜치가 가리키는 commit</strong>을, <code>checkout</code>은 <strong>HEAD가 보는 자리</strong>를 옮긴다.</p>
+<p><strong><code>reset</code>은 현재 브랜치의 타입(tip)을 옮기는 명령이다.</strong> 1장에서는 파일과 staging을 어떻게 남기는지를 정하는 옵션으로 소개했다. 여기서는 그 옵션의 의미를 정리한다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">옵션</th>
+<th align="left">파일</th>
+<th align="left">의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>--soft</code></td>
+<td align="left">유지</td>
+<td align="left">파일 내용과 staging을 그대로 둔다</td>
+</tr>
+<tr>
+<td align="left"><code>--mixed</code> (기본)</td>
+<td align="left">유지</td>
+<td align="left">파일 내용을 유지하고 staging만 해제한다</td>
+</tr>
+<tr>
+<td align="left"><code>--hard</code></td>
+<td align="left">복원</td>
+<td align="left">파일 내용까지 새 기준에 맞춰 교체한다</td>
+</tr>
+</tbody>
+</table>
+<p>이동하는 대상은 현재 브랜치의 이름표다. <code>reset --soft &lt;SHA&gt;</code>는 <code>main</code>이 <code>&lt;SHA&gt;</code>를 가리키도록 옮기고, HEAD는 그대로 <code>main</code>을 가리킨다. 그래서 그 뒤의 commit은 이동한 이름표 끝에 붙는다. 예를 들어 <code>main</code>이 C에 있을 때 <code>reset --soft B</code> 후 commit하면 <code>main</code>은 B 다음의 새 commit D로 전진하고, C는 이력에서 떨어진다 (reflog에서만 남는다).</p>
+<div class="highlight"><pre><span></span><code>reset --soft B 후:  HEAD → main → B
+commit 후:          HEAD → main → D   (A ← B ← D, C는 이력에서 보이지 않음)
+</code></pre></div>
+
+<p><strong>병합 — <code>git merge &lt;이름&gt;</code>.</strong> 다른 브랜치의 commit을 내 브랜치로 통합한다. 경우는 두 가지로 나뉈다.</p>
+<p><strong>fast-forward.</strong> 내 브랜치에만 있는 commit이 없고 상대 이력이 그 뒤에 이어지면, 새 commit 없이 현재 브랜치 tip을 상대 위치로 옮긴다.</p>
+<p><strong>merge commit.</strong> 양쪽에 각자의 commit이 있으면, 두 갈래를 모두 부모로 가지는 새 commit을 만든다.</p>
+<div class="highlight"><pre><span></span><code>merge 전:  A → B → C (main, HEAD)
+           A → B → D → E (feature/login)
+
+merge 후:  A → B → C → F (main, HEAD)
+                ↘ D → E ↗
+</code></pre></div>
+
+<p>conflict가 있으면 merge는 단일 명령이 아니라 <strong>merge + 수정 + add + commit</strong>의 다단계 과정이 된다. 같은 줄을 다르게 고쳤다면 Git이 혼자 정할 수 없으므로 conflict로 남기고 사용자에게 묻는다.</p>
+<div class="highlight"><pre><span></span><code>$ git merge feature/login
+<span class="c1"># CONFLICT (content): Merge conflict in file.txt</span>
+
+<span class="c1"># 수동으로 conflict 해결 후:</span>
+$ git add file.txt
+$ git commit               <span class="c1"># merge commit 완성</span>
+</code></pre></div>
+
+<p><strong>rebase — <code>git rebase &lt;이름&gt;</code>.</strong> 같은 목적을 다른 방식으로 달성한다. 내 commit을 상대 브랜치의 끝 위로 옮겨 다시 붙인다. 내 commit 각각이 상대의 변경을 포함한 상태 위에 <strong>하나씩</strong> 다시 적용되므로, 새 commit(C')이 만들어지고 이력이 한 줄로 정리된다.</p>
+<div class="highlight"><pre><span></span><code>rebase 전:  A → B → C (main, HEAD)
+               A → B → D → E (feature/login)
+
+rebase 후:  A → B → D → E → C&#39; (main, HEAD)
+</code></pre></div>
+
+<p>conflict는 내 commit을 적용하는 단계마다 발생할 수 있다. 따라서 내 commit이 많을수록 해결 횟수가 늘어난다. merge는 conflict 해결이 한 번이다.</p>
+<div class="highlight"><pre><span></span><code>$ git rebase feature/login
+<span class="c1"># CONFLICT (content): Merge conflict in file.txt</span>
+
+$ git add file.txt
+$ git rebase --continue
+</code></pre></div>
+
+<p>rebase는 과거 commit을 다시 쓰므로, 이미 원격에 push한 commit에 적용하면 원격의 이력과 SHA가 어긋난다. (3장의 <code>--force</code> 절과 연결된다.)</p>
+<p><strong>어느 쪽을 고를 것인가.</strong> 기준은 세 가지다.</p>
+<p>첫째, <strong>이력의 모양을 남길 필요가 있는가.</strong> 여러 사람이 함께 보는 이력이라면 갈라졌다 합쳐진 과정 자체가 정보가 된다. merge는 그 과정을 그대로 남긴다.</p>
+<p>둘째, <strong>내 commit이 몇 개인가.</strong> rebase는 내 commit마다 conflict 해결을 되풀이한다. commit이 많고 상대 변경도 크면 해결 횟수가 그대로 늘어난다. 이때는 merge가 낫다.</p>
+<p>셋째, <strong>이미 공유된 이력인가.</strong> push한 commit을 rebase하면 다른 사람의 이력과 SHA가 어긋난다. 공유된 브랜치는 merge를 쓴다.</p>
+<p>반대로 rebase가 나은 경우는 명확하다. 아직 공유하지 않은 내 브랜치이고, commit 수가 적고, 이력이 한 줄로 정리되어 있는 편이 읽기 좋을 때다.</p>
+<p><strong>삭제 — <code>git branch -d &lt;이름&gt;</code>.</strong> 병합이 끝난 이름표는 역할이 끝난다. 삭제는 이름표만 떼는 것이므로 commit은 남는다. (병합되지 않은 브랜치는 실수 방지를 위해 삭제를 거부한다. <code>-D</code>로 강제할 수 있다.)</p>
+<h3 id="23">2.3 네 줄 요약</h3>
+<div class="highlight"><pre><span></span><code>세계      = 하나의 커밋 그래프 + 여러 개의 이름표(브랜치)
+갈라짐    = 이름표마다 다른 commit          → commit은 HEAD의 이름표만 움직임
+좁힘      = 두 브랜치의 차이를 merge로 통합  → git merge (3장 원격에서도 동일)
+이동      = HEAD를 이름표 사이로 옮기기      → git switch (생성은 -c)
+</code></pre></div>
+
+<p>요약 한 문장: <strong>브랜치는 코드의 복사본이 아니라 커밋 그래프 위의 이름표다.</strong> 이름표를 붙이고, HEAD로 고르고, commit으로 갈라지게 하고, merge로 좁힌다 — 1장의 모든 원리가 그대로 반복되며, 이 원리는 3장의 원격 동기화로 이어진다.</p>
+<h2 id="_3">부록: 원격 추적 브랜치</h2>
+<p>3장에서 <code>origin/main</code>을 "원격의 위치 사본"으로 소개할 것이다. 그 이름이 <strong>원격 추적 브랜치(remote-tracking branch)</strong>다.</p>
+<p>브랜치는 하나의 개념이지만, <strong>저장되는 폴더</strong>에 따라 두 종류로 구분된다. Git 내부에서 이름표는 폴더+파일명으로 관리된다:</p>
+<table>
+<thead>
+<tr>
+<th align="left">종류</th>
+<th align="left">공식 용어</th>
+<th align="left">ref 전체 이름</th>
+<th align="left">실제 파일 위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">로컬 브랜치</td>
+<td align="left">branch</td>
+<td align="left"><code>refs/heads/main</code></td>
+<td align="left"><code>.git/refs/heads/main</code></td>
+</tr>
+<tr>
+<td align="left">원격 추적 브랜치</td>
+<td align="left">remote-tracking branch</td>
+<td align="left"><code>refs/remotes/origin/main</code></td>
+<td align="left"><code>.git/refs/remotes/origin/main</code></td>
+</tr>
+</tbody>
+</table>
+<p>둘 다 <strong>내 컴퓨터 안의 이름표</strong>다:</p>
+<ul>
+<li><code>main</code>은 내 작업을 따라 움직인다. 움직이는 주체는 내 <code>commit</code>·<code>reset</code>·<code>merge</code>다.</li>
+<li><code>origin/main</code>은 원격을 기억한다. 움직이는 주체는 내 <code>fetch</code>뿐이다.</li>
+</ul>
+<p><code>origin/</code> 접두사는 원격의 이름에서 온 것이다. 원격을 <code>github</code>라는 이름으로 등록했다면 이름표는 <code>github/main</code>이 된다. 로컬 브랜치에는 이런 접두사가 없어서 그냥 <code>main</code>으로 부를 뿐, 개념상으로는 <strong>같은 커밋 그래프 위의 다른 이름표</strong>다.</p>
+<p>이 관점에서 3장의 동기화 공식도 다시 쓸 수 있다:</p>
+<div class="highlight"><pre><span></span><code>동기화 대상 = refs/heads/main − refs/remotes/origin/main
+            = 로컬 이름표가 가리키는 commit − 원격 추적 이름표가 가리키는 commit
+</code></pre></div>
+
+<p>3장의 <code>HEAD − origin/main</code>과 같은 말이다. 결국 3장에서 할 일은 <strong>내 컴퓨터 안의 두 이름표를 좁히는 작업</strong>이다. 이 장의 merge와 원격 동기화의 merge는 서로 다른 이름표가 가리키는 commit들을 통합한다는 점에서 같은 연산이다.</p>
+<h2 id="detached-head">부록: Detached HEAD</h2>
+<p>일반적인 attached 상태에서 HEAD는 현재 브랜치를 가리키고, 브랜치는 하나의 commit(tip)을 가리킨다. <code>git checkout &lt;SHA&gt;</code>(또는 <code>git switch --detach &lt;SHA&gt;</code>)로 특정 commit에 직접 전환하면 HEAD가 브랜치를 거치지 않고 그 commit을 직접 가리킨다. 이를 <strong>detached HEAD 상태</strong>라고 한다. HEAD가 가리키는 commit을 가리키는 브랜치 이름이 없으므로, 이 상태에서 새 commit을 만들면 그 commit을 찾아갈 이름표가 없게 된다. 이때는 branch tip을 옮기는 대신 HEAD 자체가 현재 commit을 나타낸다.</p>
+<div class="highlight"><pre><span></span><code>git switch --detach &lt;commit&gt;
+</code></pre></div>
+
+<p>이 상태에서도 파일을 살펴보거나 임시로 작업할 수 있다. 다만 detached HEAD에서 새 commit을 만들면, 그 commit을 가리키는 브랜치 이름표가 없다. 다른 브랜치로 이동하면 해당 commit을 찾기 어려워질 수 있으므로, 작업을 보존하려면 현재 위치에서 브랜치를 만들어 연결한다:</p>
+<div class="highlight"><pre><span></span><code>git switch -c &lt;new-branch&gt;
+</code></pre></div>
+
+<p><code>switch -c</code>는 현재 commit에서 새 브랜치를 만들고 HEAD를 그 브랜치에 연결한다.</p>
+<h3 id="detached-head_1">Detached HEAD 해결하기</h3>
+<p>현재 상태를 확인한 뒤 두 가지 방법 중 하나를 선택한다.</p>
+<p><strong>1) 작업이 없으면 원래 브랜치로 돌아간다.</strong></p>
+<div class="highlight"><pre><span></span><code>$ git switch main          <span class="c1"># 원래 작업하던 브랜치 이름</span>
+</code></pre></div>
+
+<p>아무 commit도 만들지 않았다면 HEAD는 다시 이름표를 가리키고, 상태는 정상으로 돌아온다.</p>
+<p><strong>2) 작업을 했다면 그 자리에 브랜치를 만든다.</strong></p>
+<div class="highlight"><pre><span></span><code>$ git switch -c my-work    <span class="c1"># 현재 commit에 새 이름표를 붙이고 그리로 전환</span>
+</code></pre></div>
+
+<p>이미 만든 commit을 가리키는 이름표가 생기므로 허공중에 사라지는 commit이 없어진다. 이후 필요하면 <code>main</code>으로 merge하거나 나중에 브랜치를 삭제한다.</p>
+<p>하나의 상황에서 둘 중 어느 것을 고를지는 작업 여부로 정한다. 작업을 하지 않았다면 1번, commit을 만들었다면 2번이다.</p>
+<p>브랜치는 commit을 가리키는 <strong>ref(참조)</strong>다. 일반적인 저장소에서는 로컬 브랜치 ref가 <code>.git/refs/heads/</code> 아래의 파일(loose ref)에 기록되지만, 여러 ref를 <code>.git/packed-refs</code>에 모아 저장할 수도 있다. 따라서 브랜치 ref가 항상 개별 텍스트 파일로 존재하거나 크기가 일정한 것은 아니다. 중요한 점은 ref가 가리키는 commit 하나로 그 브랜치의 tip과 이력을 식별한다는 것이다.</p>
+<p>attached 상태에서 <code>.git/HEAD</code>에는 보통 <code>ref: refs/heads/main</code> 같은 symbolic ref가 들어 있다. HEAD는 현재 브랜치 이름을 가리키고, 그 이름이 commit을 가리킨다. detached 상태에서는 HEAD가 commit ID를 직접 가리킨다. 브랜치 이동은 attached 상태에서 branch ref의 대상 commit을 바꾸는 일이고, detached 상태에서는 HEAD가 직접 가리키는 commit을 바꾸는 일이다. Git의 브랜치 시스템은 이처럼 ref들의 연결로 구성된다.</p>
+<h3 id="git-refs">Git 내부 구조와 refs 네임스페이스</h3>
+<p>Git 저장소는 크게 세 가지로 나눠 보면 이해가 쉬운다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">경로</th>
+<th align="left">무엇을 담나</th>
+<th align="left">예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>objects/</code></td>
+<td align="left">commit, tree, blob 같은 실제 객체</td>
+<td align="left">commit <code>a1b2...</code></td>
+</tr>
+<tr>
+<td align="left"><code>refs/</code></td>
+<td align="left">이름표(ref)가 가리키는 SHA</td>
+<td align="left"><code>refs/heads/main</code></td>
+</tr>
+<tr>
+<td align="left"><code>HEAD</code></td>
+<td align="left">현재 위치를 가리키는 특수 포인터</td>
+<td align="left"><code>HEAD → refs/heads/main</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>refs/</code> 아래에는 용도별 네임스페이스(이름 공간)가 있다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">네임스페이스</th>
+<th align="left">의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>refs/heads/</code></td>
+<td align="left">로컬 브랜치</td>
+</tr>
+<tr>
+<td align="left"><code>refs/remotes/</code></td>
+<td align="left">원격 추적 브랜치</td>
+</tr>
+<tr>
+<td align="left"><code>refs/tags/</code></td>
+<td align="left">태그</td>
+</tr>
+<tr>
+<td align="left"><code>refs/stash</code></td>
+<td align="left">stash 저장 위치</td>
+</tr>
+<tr>
+<td align="left"><code>refs/notes/</code></td>
+<td align="left">notes 기능</td>
+</tr>
+</tbody>
+</table>
+<p>즉 <code>refs</code>는 이름표를 모아 두는 최상위 공간이고, <code>heads</code>, <code>remotes</code>, <code>tags</code>는 그 안의 하위 네임스페이스다. <code>HEAD</code>처럼 <code>refs/</code> 바깥에 있는 특수 포인터도 있다.</p>
+<h2 id="worktree">부록: worktree — 작업 공간을 여러 개 두기</h2>
+<p><strong>worktree</strong>는 저장소 하나에 작업 디렉터리를 여러 개 연결하는 기능이다. 객체와 ref는 공유하지만, 각 작업 디렉터리는 <strong>자기만의 HEAD와 체크아웃한 브랜치</strong>를 가진다.</p>
+<div class="highlight"><pre><span></span><code>git worktree add ../feature-a feature/a   <span class="c1"># 새 디렉터리에 feature/a 체크아웃</span>
+git worktree list                         <span class="c1"># 연결된 작업 디렉터리 목록</span>
+git worktree remove ../feature-a          <span class="c1"># 제거</span>
+</code></pre></div>
+
+<h3 id="_4">왜 필요한가</h3>
+<p>일반적으로 저장소 하나에는 작업 디렉터리가 하나이고, 그 디렉터리는 한 번에 하나의 브랜치만 체크아웃한다. 그래서 <code>feature/a</code> 작업을 하다가 급하게 <code>main</code>을 고쳐야 하면, 지금 작업을 commit하거나 stash한 뒤 브랜치를 전환해야 한다. worktree를 쓰면 두 브랜치를 <strong>서로 다른 디렉터리에서 동시에</strong> 열어 둘 수 있다.</p>
+<p>AI 에이전트가 여러 작업을 병행할 때도 같은 이유로 worktree를 쓴다. 작업별로 디렉터리를 나누면, 한 작업의 파일 변경이 다른 작업에 섞이지 않는다.</p>
+<h3 id="_5">주의할 점</h3>
+<ul>
+<li><strong>같은 브랜치를 두 worktree에서 동시에 체크아웃할 수 없다.</strong> 그 브랜치를 기준으로 HEAD가 두 개 존재하게 되기 때문이다.</li>
+<li>worktree는 저장소 안의 <code>.git/worktrees/&lt;이름&gt;/</code>에 자기 HEAD와 관리 정보를 둔다.</li>
+<li>작업이 끝난 디렉터리는 <code>git worktree remove</code>로 정리한다. 그냥 폴더를 지우면 목록에 남는다.</li>
+<li>worktree는 로컬 작업 공간을 나누는 기능이다. 원격 저장소 복제(<code>clone</code>)와는 다른 문제를 푼다.</li>
+</ul>
+                
+              
+              
+                
+
+
+  <h2 id="__comments">Comments</h2>
+  <div id="disqus_thread"></div>
+  <script>var disqus_config=function(){this.page.url="https://jonqkim.github.io/Git/2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html",this.page.identifier="Git/2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html"};window.addEventListener("load",function(){var e=document,i=e.createElement("script");i.src="//jongkyu-kim.disqus.com/embed.js",i.setAttribute("data-timestamp",+new Date),(e.head||e.body).appendChild(i)})</script>
+
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+        
+<footer class="md-footer">
+  
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid" aria-label="Footer">
+        
+          <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="1장. 버전 관리 - 발표용" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+            </div>
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Previous
+                </span>
+                1장. 버전 관리 - 발표용
+              </div>
+            </div>
+          </a>
+        
+        
+          <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="2장. 브랜치 - 발표용" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Next
+                </span>
+                2장. 브랜치 - 발표용
+              </div>
+            </div>
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    </div>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    
+      <script src="../assets/javascripts/vendor.77e55a48.min.js"></script>
+      <script src="../assets/javascripts/bundle.aa3f9871.min.js"></script><script id="__lang" type="application/json">{"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing"}</script>
+      
+      <script>
+        app = initialize({
+          base: "..",
+          features: [],
+          search: Object.assign({
+            worker: "../assets/javascripts/worker/search.4ac00218.min.js"
+          }, typeof search !== "undefined" && search)
+        })
+      </script>
+      
+        <script src="../javascripts/config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

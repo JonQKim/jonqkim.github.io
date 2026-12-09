@@ -1,0 +1,766 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <link rel="canonical" href="https://jonqkim.github.io/Git/3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html">
+      
+      
+        <meta name="author" content="Jongkyu Kim">
+      
+      <link rel="shortcut icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.1.2, mkdocs-material-6.0.1">
+    
+    
+      
+        <title>3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결 - Reasoning About Deep Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.38780c08.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.3f72e892.min.css">
+        
+      
+    
+    
+    
+      
+        
+        <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>body,input{font-family:"Roboto",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}code,kbd,pre{font-family:"Roboto Mono",SFMono-Regular,Consolas,Menlo,monospace}</style>
+      
+    
+    
+    
+    
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="none" data-md-color-accent="none">
+      
+  
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#31" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid" aria-label="Header">
+    <a href="https://jonqkim.github.io/" title="Reasoning About Deep Learning" class="md-header-nav__button md-logo" aria-label="Reasoning About Deep Learning">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 003-3 3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    <label class="md-header-nav__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header-nav__title" data-md-component="header-title">
+      
+        <div class="md-header-nav__ellipsis">
+          <span class="md-header-nav__topic md-ellipsis">
+            Reasoning About Deep Learning
+          </span>
+          <span class="md-header-nav__topic md-ellipsis">
+            
+              3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결
+            
+          </span>
+        </div>
+      
+    </div>
+    
+      <label class="md-header-nav__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" data-md-state="active">
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <button type="reset" class="md-search__icon md-icon" aria-label="Clear" data-md-component="search-reset" tabindex="-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://jonqkim.github.io/" title="Reasoning About Deep Learning" class="md-nav__button md-logo" aria-label="Reasoning About Deep Learning">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 003-3 3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    Reasoning About Deep Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../index.html" title="Home" class="md-nav__link">
+      Home
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../2021-02-07-MAML.html" title="Visualizing MAML with simple losses" class="md-nav__link">
+      Visualizing MAML with simple losses
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../2021-04-11-Dicing%20with%20the%20Unknown.html" title="Dicing with Unknown - KR" class="md-nav__link">
+      Dicing with Unknown - KR
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-4" type="checkbox" id="nav-4">
+    
+    <label class="md-nav__link" for="nav-4">
+      Deep Mind
+      <span class="md-nav__icon md-icon"></span>
+    </label>
+    <nav class="md-nav" aria-label="Deep Mind" data-md-level="1">
+      <label class="md-nav__title" for="nav-4">
+        <span class="md-nav__icon md-icon"></span>
+        Deep Mind
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../Deep%20Mind/2020-09-27-Understanding_Agent_Cooperation.html" title="Understanding Agent Cooperation - KR" class="md-nav__link">
+      Understanding Agent Cooperation - KR
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../Deep%20Mind/2020-11-10-Fast_reinforcmenet_learning_through_the_composition_of_behaviours.html" title="Fast reinforcement learning through the composition of behaviours - KR" class="md-nav__link">
+      Fast reinforcement learning through the composition of behaviours - KR
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-5" type="checkbox" id="nav-5" checked>
+    
+    <label class="md-nav__link" for="nav-5">
+      Git
+      <span class="md-nav__icon md-icon"></span>
+    </label>
+    <nav class="md-nav" aria-label="Git" data-md-level="1">
+      <label class="md-nav__title" for="nav-5">
+        <span class="md-nav__icon md-icon"></span>
+        Git
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20%E2%80%94%20%ED%95%98%EB%82%98%EC%9D%98%20%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%8A%94%20Git.html" title="0장. 개요 — 하나의 그림으로 보는 Git" class="md-nav__link">
+      0장. 개요 — 하나의 그림으로 보는 Git
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="0장. 개요 - 발표용" class="md-nav__link">
+      0장. 개요 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html" title="1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기" class="md-nav__link">
+      1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="1장. 버전 관리 - 발표용" class="md-nav__link">
+      1장. 버전 관리 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html" title="2장. 브랜치 — 작업의 가지를 나눠 담는 이름표" class="md-nav__link">
+      2장. 브랜치 — 작업의 가지를 나눠 담는 이름표
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="2장. 브랜치 - 발표용" class="md-nav__link">
+      2장. 브랜치 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active">
+    
+    <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    
+    
+      <label class="md-nav__link md-nav__link--active" for="__toc">
+        3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+    
+    <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html" title="3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결" class="md-nav__link md-nav__link--active">
+      3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결
+    </a>
+    
+      
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    3.1 원격 저장소와 로컬 저장소
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-actions" class="md-nav__link">
+    3.2. 원격 동기화 Actions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    3.3 네 줄 요약
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    부록: 하루의 흐름
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+    
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="3장. 저장소 - 발표용" class="md-nav__link">
+      3장. 저장소 - 발표용
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    3.1 원격 저장소와 로컬 저장소
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-actions" class="md-nav__link">
+    3.2. 원격 동기화 Actions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    3.3 네 줄 요약
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    부록: 하루의 흐름
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content">
+            <article class="md-content__inner md-typeset">
+              
+                
+                
+                  <h1>3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결</h1>
+                
+                <blockquote>
+<p>이 장은 Git이 <strong>분산 버전 관리 시스템</strong>으로서 기능하는 핵심 개념을 다룬다. Git 을 로컬에서 버전 관리 목적으로만 사용한다면 앞선 두 장의 설명으로 이미 완결된 내용이다. 다만 Git 의 가장 큰 특징인 분산 저장소 기능을 이해해야 Git 을 통한 협업을 배우게 된다. 2장에서 배운 "두 기준의 차이를 좁히는 작업"이 3장에서도 그대로 반복된다. 다만 이번에는 <strong>원격 저장소와 로컬 저장소</strong>이라는 두 기준이 등장한다.</p>
+</blockquote>
+<h3 id="31">3.1 원격 저장소와 로컬 저장소</h3>
+<p>1장에서 살펴본 버전 관리, 즉 내 수정을 버전으로 만들어서 저장소에서 관리하는 일은 모든 버전 관리 시스템이 공유하는 개념이다. git 은 이에 더해서 많은 사람들의 협업을 위해 각자의 로컬 저장소 작업을 원격 저장소에 반영하는 방법을 제공한다. git 특유의 일관된 설계로 인해 저장소 자체에는 원격과 로컬의 기술적 구분이 없고, 정해진 역할에 따라 성격이 결정된다. 각 저장소는 작업 이력을 커밋 그래프로 기록한다. 이 장에서는 로컬과 원격의 커밋을 주고받고, 서로 갈라진 이력을 합치는 방법을 살펴본다.</p>
+<p>원격의 공용 저장소의 버전에서 출발한 사용자의 로컬 저장소는 이내 작업을 통해 자신만의 버전 목록이 생겨난다. Git 을 통해서 우리는 원격 기준의 목록과 현재 로컬 목록의 차이를 식별하고 (fetch 명령), 내가 수정 사항을 원격에 반영하고 (push 명령), 때로는 마음에 들지 않아서 버릴 수도 있다 (reset 명령). 2장에서 배웠듯이 Git 의 버전은 수정되지 않는다. 따라서 두 저장소의 버전을 일치시키기 위해서는 통합한 버전을 만드는 과정이 필요하다. 통합에 쓰는 merge는 2장에서 배운 것을 그대로 적용한다. 이 장의 새로운 내용은 원격 저장소의 이름표를 내 로컬로 가져오는 것(원격 추적 브랜치)과 commit을 주고받는 방법(fetch / push)뿐이다.</p>
+<p><strong>원격 저장소.</strong> 원격 저장소는 여러 사람이 함께 버전 목록을 쌓는 공유 목록이다. 2장의 관점에서 보면 원격 저장소는 <strong>다른 컴퓨터에 있는 커밋 그래프와 그 위의 이름표</strong>일 뿐이다. 새로 등장하는 개념은 <code>origin/main</code>이다. 원격 저장소는 <code>origin</code>이라는 이름으로 등록되며, 이는 저장소 주소에 붙은 별명이다. 이 장에서 다루는 이름표는 <code>main</code>과 <code>origin/main</code> 둘뿐이다. 내 저장소는 원격 저장소의 내용을 참고해야 할 때마다 매번 원격 저장소에 접근하지 않는다. 내 로컬에 원격 저장소의 사본을 가지고 내용을 참고한다.</p>
+<p>이 이름은 clone할 때 기본으로 붙는 것이며 바꿀 수 있다. remote 이름과 <code>origin/main</code>은 <strong>내 저장소 설정 안에서만 유효한 이름표</strong>이므로, 다른 사람의 <code>origin</code>이 무엇을 가리키는지는 그 사람의 설정에 달려 있다. <code>git remote -v</code>로 확인할 수 있다. 로컬 저장소도 동료에게는 원격이 될 수 있고, 그때 동료의 <code>origin</code>은 내 저장소를 가리킨다. 같은 이름이 서로 다른 대상을 가리키는 셈이다.</p>
+<p><strong>remote와 네임스페이스.</strong> <code>origin</code>처럼 등록된 remote 이름은 <code>.git/config</code>에 적힌 <strong>원격 저장소 주소(URL)의 별명</strong>이다(<code>git remote add origin &lt;URL&gt;</code>으로 등록하고 <code>git remote -v</code>로 확인한다). 이 별명은 <code>origin/main</code>처럼 브랜치 앞의 <strong>네임스페이스</strong>로 쓰여, 어느 원격 저장소의 브랜치인지 구분한다(실제 경로: <code>refs/remotes/origin/main</code>). 원격을 여러 개 등록하면 <code>origin/main</code>, <code>upstream/main</code>처럼 별명별로 나뉘고, 이름을 <code>github</code>로 등록했다면 <code>github/main</code>이 된다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">이름표</th>
+<th align="left">무엇인가</th>
+<th align="left">움직이는 주체</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>main</code> (HEAD가 가리킴)</td>
+<td align="left">내 로컬 branch가 가리키는 commit</td>
+<td align="left">내 <code>commit</code>·<code>reset</code>·<code>merge</code></td>
+</tr>
+<tr>
+<td align="left"><code>origin/main</code></td>
+<td align="left"><strong>마지막으로 본</strong> 원격 <code>main</code>의 위치</td>
+<td align="left">내 <code>fetch</code> (push 성공 시 갱신될 수 있음)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>로컬 저장소.</strong> 반대편인 로컬 저장소에는 내가 추가한 버전의 목록이 있다. 내가 버전을 추가할 때마다 추가한 버전으로 HEAD 가 이동하므로 로컬 기준으로는 아래 만큼 동기화할 대상이 생겨났다. </p>
+<p>로컬의 최신 버전은 HEAD가 가리키고, 원격의 최신 버전은 <strong>원격 HEAD</strong>가 가리킨다. (정확히는 <code>origin/main</code>의 HEAD) 문제는 원격 저장소에도 다른 사람들이 만든 버전 목록이 새로 생겨날 수 있다는 것이다. 이를 확인하기 위해서는 앞서 버전의 목록을 위해 사용한 git log 에 --graph 라는 옵션을 붙여야 한다. 여기서 본 원격 추적 브랜치와 로컬 브랜치가 가리키는 커밋 이력을 비교한 결과는 아래 네 가지 중 하나일 것이다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">비교 결과</th>
+<th align="left">비교로 다시 쓰면</th>
+<th align="left">해야 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">같음</td>
+<td align="left">모든 commit이 양쪽에 존재</td>
+<td align="left">할 일 없음</td>
+</tr>
+<tr>
+<td align="left">내가 앞섬</td>
+<td align="left">내 목록에만 있는 commit</td>
+<td align="left"><code>push</code></td>
+</tr>
+<tr>
+<td align="left">원격이 앞섬</td>
+<td align="left">원격에만 있는 commit</td>
+<td align="left"><code>merge</code> (fast-forward)</td>
+</tr>
+<tr>
+<td align="left">갈라짐</td>
+<td align="left">양쪽에 서로 없는 commit</td>
+<td align="left"><code>merge</code> (새 commit)</td>
+</tr>
+</tbody>
+</table>
+<p>1장에서 파일 변경을 버전으로 만들어서 수행했듯이, 원격 저장소와의 동기화도 새로운 버전을 만들어서 해결할 수 있다. 이 통합 버전을 만드는 일은 2장에서 배운 merge 이다. 다만 원격과 로컬의 차이는 이름표(origin/main)의 존재일 뿐, merge 자체는 2장에서 배운 것과 동일하다.</p>
+<p>버리는 방법은 앞서 배운 reset 을 사용할 수 있다. <code>reset --hard origin/main</code>으로 내 로컬의 수정 사항을 버리고 원격의 상태를 기준으로 삼을 수 있다. 이 경우에도 원격에 수정 사항이 있다면 최신으로 <code>pull</code>해서 작업해야 한다. 원격의 변경을 모른 채 작업하면 다시 같은 차이를 만들게 되기 때문이다.</p>
+<h3 id="32-actions">3.2. 원격 동기화 Actions</h3>
+<p><strong>확인 — <code>git fetch</code> / <code>git diff</code>.</strong> 원격의 현재 위치를 <strong>사본(origin/main)에 기록한다.</strong> HEAD와 파일은 그대로 두므로 가장 안전한 동작이다.</p>
+<div class="highlight"><pre><span></span><code>$ git fetch origin
+$ git diff main origin/main     <span class="c1"># 두 기준 사이의 차이 확인</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th align="left">동작</th>
+<th align="left">HEAD ref</th>
+<th align="left">현재 로컬 branch tip</th>
+<th align="left">파일</th>
+<th align="left"><code>origin/main</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>fetch</code></td>
+<td align="left">유지</td>
+<td align="left">유지</td>
+<td align="left">유지</td>
+<td align="left">fetch한 원격 branch tip으로 갱신</td>
+</tr>
+</tbody>
+</table>
+<p><strong>merge — <code>git merge</code>.</strong> <code>fetch</code>로 <code>origin/main</code>이 갱신된 후, 두 기준이 갈라져 있다면 통합한다. 여기서의 merge는 2장에서 배운 연산과 같고, 상대만 원격 추적 브랜치(<code>origin/main</code>)이다.</p>
+<div class="highlight"><pre><span></span><code>$ git merge origin/main
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th align="left">동작</th>
+<th align="left">HEAD ref</th>
+<th align="left">현재 로컬 branch tip</th>
+<th align="left">파일</th>
+<th align="left"><code>origin/main</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>merge</code></td>
+<td align="left">현재 branch를 계속 가리킴</td>
+<td align="left">merge commit 또는 fast-forward로 이동</td>
+<td align="left">갱신</td>
+<td align="left">유지</td>
+</tr>
+</tbody>
+</table>
+<p><code>merge</code>는 내가 만든 commit과 원격의 commit을 합치는 작업이다. 두 갈래의 diff를 한꺼번에 반영하는 <strong>새 버전</strong>을 만든다. 부모가 두 개인 commit이다. (같은 목적을 다른 방식으로 달성하는 <code>rebase</code>는 부록에서 다룬다.)</p>
+<p><strong>merge의 경우는 2장에서 다루었다.</strong></p>
+<p><strong>1. Conflict 없는 경우</strong> — 단일 명령으로 완료</p>
+<p>Git이 자동으로 두 갈래를 통합한다. <code>merge</code> 한 번으로 끝난다.</p>
+<p><strong>2. Conflict 있는 경우</strong> — 다단계 과정</p>
+<p>같은 줄을 다르게 고쳤다면 Git이 혼자 정할 수 없다. <strong>conflict</strong>로 남기고 사용자에게 묻는다.</p>
+<div class="highlight"><pre><span></span><code>$ git merge origin/main
+<span class="c1"># CONFLICT (content): Merge conflict in file.txt</span>
+
+<span class="c1"># 수동으로 conflict 해결 후:</span>
+$ git add file.txt         <span class="c1"># 해결한 파일 staging</span>
+$ git commit               <span class="c1"># merge commit 완성</span>
+</code></pre></div>
+
+<p>즉, conflict가 있으면 <code>merge</code>는 단일 명령이 아니라 <strong>merge + 수정 + add + commit</strong>의 다단계 과정이 된다.</p>
+<p><strong>fast-forward</strong>: 현재 브랜치에만 있는 새 commit이 없고 상대 이력이 그 뒤에 이어지면, 새 commit 없이 현재 branch tip을 상대 위치로 옮긴다. attached 상태에서는 HEAD ref는 현재 브랜치를 계속 가리킨다.</p>
+<p><strong>push — <code>git push</code>.</strong> <strong>내 목록에 있는데 원격에 아직 없는 버전들</strong>을 전송한다.</p>
+<div class="highlight"><pre><span></span><code>$ git push origin main
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th align="left">동작</th>
+<th align="left">HEAD ref</th>
+<th align="left">현재 로컬 branch tip</th>
+<th align="left">파일</th>
+<th align="left">원격 branch tip</th>
+<th align="left">로컬 <code>origin/main</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">성공한 <code>push</code></td>
+<td align="left">유지</td>
+<td align="left">유지</td>
+<td align="left">유지</td>
+<td align="left">전송된 commit으로 갱신</td>
+<td align="left">push 결과를 반영해 갱신될 수 있음</td>
+</tr>
+</tbody>
+</table>
+<p>fetch한 뒤 <code>origin/main</code>이 현재 로컬 branch tip보다 앞서 있고 로컬 이력이 그 tip을 포함하지 않으면, 일반적인 push는 거절된다. 원격 branch tip을 덮어써 다른 commit을 잃게 만들 수 있기 때문이다. <code>origin/main</code>은 로컬 기록이므로, 최신 원격 상태를 확인하려면 push 전에 fetch해야 한다.</p>
+<div class="highlight"><pre><span></span><code>push 거절 → git pull(=fetch+merge) → git push 재시도
+</code></pre></div>
+
+<p>강제 push가 필요한 경우도 있다. <code>--force</code>는 push 거절을 무시하고 원격 이력을 강제로 덮어쓴다. <strong>여러 사람이 함께 쓰는 공유 브랜치에서는 쓰지 않는다</strong> — 다른 사람의 commit을 지울 수 있기 때문이다.</p>
+<p>다만 내가 혼자 쓰는 브랜치에서는 이력을 정리할 때 강제 push를 쓴다. 이미 올린 commit을 <code>git commit --amend</code>나 <code>rebase</code>로 고치면 기존 commit과 다른 새 commit이 되므로 일반 push는 거절된다. 이때는 강제 push가 필요하다.</p>
+<p>이때 <strong><code>--force-with-lease</code></strong>를 쓰면, 원격이 내가 마지막으로 본 상태 그대로일 때만 강제 push가 되어 남의 작업을 덮어쓰는 사고를 막아준다.</p>
+<p>1장에서 만든 <strong>태그</strong>는 일반 <code>git push</code>에 포함되지 않는다. 원격에 올리려면 태그를 별도로 지정해 전송한다:</p>
+<div class="highlight"><pre><span></span><code>$ git push origin v1.0.0        <span class="c1"># 특정 태그 전송</span>
+$ git push --tags               <span class="c1"># 로컬의 모든 태그 전송</span>
+</code></pre></div>
+
+<p><strong>pull — <code>git pull</code>.</strong> <code>fetch</code>와 <code>merge</code>를 한 번에 실행한다.</p>
+<div class="highlight"><pre><span></span><code>$ git pull    <span class="c1"># = git fetch + git merge</span>
+</code></pre></div>
+
+<h3 id="33">3.3 네 줄 요약</h3>
+<div class="highlight"><pre><span></span><code>세계     = 원격 branch tip + 로컬 branch tip (각각 ref가 가리키는 commit)
+확인     = 차이 = main tip − origin/main       → git fetch / git diff main origin/main
+merge    = 두 갈래를 통합해 branch tip 이동     → git merge origin/main (HEAD는 현재 branch를 계속 가리킴)
+push     = 내 commit을 원격에 전송             → git push (거절되면 merge 후 재시도)
+pull     = 확인 + merge 한 번에                → git pull
+</code></pre></div>
+
+<p>요약 한 문장: <strong>동기화는 파일 교환이 아니라 버전 목록 교환이다.</strong> 같은 SHA는 곧 같은 내용의 보증이고, 모든 명령은 두 기준 사이의 빈칸을 메우는 동작이다.</p>
+<h2 id="_1">부록: 하루의 흐름</h2>
+<div class="highlight"><pre><span></span><code>$ git status → git add → git commit   <span class="c1"># 변경 → 새 commit, 현재 branch tip 이동</span>
+$ git pull                            <span class="c1"># 원격을 내 목록에 반영</span>
+$ git push                            <span class="c1"># 내 새 버전을 원격에 전송</span>
+</code></pre></div>
+
+<p>명령의 순서는 각 명령이 어느 기준을 어떻게 움직이는지에서 정해진다.</p>
+                
+              
+              
+                
+
+
+  <h2 id="__comments">Comments</h2>
+  <div id="disqus_thread"></div>
+  <script>var disqus_config=function(){this.page.url="https://jonqkim.github.io/Git/3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html",this.page.identifier="Git/3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html"};window.addEventListener("load",function(){var e=document,i=e.createElement("script");i.src="//jongkyu-kim.disqus.com/embed.js",i.setAttribute("data-timestamp",+new Date),(e.head||e.body).appendChild(i)})</script>
+
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+        
+<footer class="md-footer">
+  
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid" aria-label="Footer">
+        
+          <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="2장. 브랜치 - 발표용" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+            </div>
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Previous
+                </span>
+                2장. 브랜치 - 발표용
+              </div>
+            </div>
+          </a>
+        
+        
+          <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="3장. 저장소 - 발표용" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Next
+                </span>
+                3장. 저장소 - 발표용
+              </div>
+            </div>
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    </div>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    
+      <script src="../assets/javascripts/vendor.77e55a48.min.js"></script>
+      <script src="../assets/javascripts/bundle.aa3f9871.min.js"></script><script id="__lang" type="application/json">{"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing"}</script>
+      
+      <script>
+        app = initialize({
+          base: "..",
+          features: [],
+          search: Object.assign({
+            worker: "../assets/javascripts/worker/search.4ac00218.min.js"
+          }, typeof search !== "undefined" && search)
+        })
+      </script>
+      
+        <script src="../javascripts/config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

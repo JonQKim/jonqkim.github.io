@@ -1,0 +1,1056 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <link rel="canonical" href="https://jonqkim.github.io/Git/1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html">
+      
+      
+        <meta name="author" content="Jongkyu Kim">
+      
+      <link rel="shortcut icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.1.2, mkdocs-material-6.0.1">
+    
+    
+      
+        <title>1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기 - Reasoning About Deep Learning</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.38780c08.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.3f72e892.min.css">
+        
+      
+    
+    
+    
+      
+        
+        <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
+        <style>body,input{font-family:"Roboto",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}code,kbd,pre{font-family:"Roboto Mono",SFMono-Regular,Consolas,Menlo,monospace}</style>
+      
+    
+    
+    
+    
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="none" data-md-color-accent="none">
+      
+  
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid" aria-label="Header">
+    <a href="https://jonqkim.github.io/" title="Reasoning About Deep Learning" class="md-header-nav__button md-logo" aria-label="Reasoning About Deep Learning">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 003-3 3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    <label class="md-header-nav__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+    </label>
+    <div class="md-header-nav__title" data-md-component="header-title">
+      
+        <div class="md-header-nav__ellipsis">
+          <span class="md-header-nav__topic md-ellipsis">
+            Reasoning About Deep Learning
+          </span>
+          <span class="md-header-nav__topic md-ellipsis">
+            
+              1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기
+            
+          </span>
+        </div>
+      
+    </div>
+    
+      <label class="md-header-nav__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+      </label>
+      
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" data-md-state="active">
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0116 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 019.5 16 6.5 6.5 0 013 9.5 6.5 6.5 0 019.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+      </label>
+      <button type="reset" class="md-search__icon md-icon" aria-label="Clear" data-md-component="search-reset" tabindex="-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://jonqkim.github.io/" title="Reasoning About Deep Learning" class="md-nav__button md-logo" aria-label="Reasoning About Deep Learning">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 003-3 3 3 0 00-3-3 3 3 0 00-3 3 3 3 0 003 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+
+    </a>
+    Reasoning About Deep Learning
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../index.html" title="Home" class="md-nav__link">
+      Home
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../2021-02-07-MAML.html" title="Visualizing MAML with simple losses" class="md-nav__link">
+      Visualizing MAML with simple losses
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item">
+    <a href="../2021-04-11-Dicing%20with%20the%20Unknown.html" title="Dicing with Unknown - KR" class="md-nav__link">
+      Dicing with Unknown - KR
+    </a>
+  </li>
+
+    
+      
+      
+      
+
+
+  <li class="md-nav__item md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-4" type="checkbox" id="nav-4">
+    
+    <label class="md-nav__link" for="nav-4">
+      Deep Mind
+      <span class="md-nav__icon md-icon"></span>
+    </label>
+    <nav class="md-nav" aria-label="Deep Mind" data-md-level="1">
+      <label class="md-nav__title" for="nav-4">
+        <span class="md-nav__icon md-icon"></span>
+        Deep Mind
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../Deep%20Mind/2020-09-27-Understanding_Agent_Cooperation.html" title="Understanding Agent Cooperation - KR" class="md-nav__link">
+      Understanding Agent Cooperation - KR
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="../Deep%20Mind/2020-11-10-Fast_reinforcmenet_learning_through_the_composition_of_behaviours.html" title="Fast reinforcement learning through the composition of behaviours - KR" class="md-nav__link">
+      Fast reinforcement learning through the composition of behaviours - KR
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+      
+      
+      
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+      <input class="md-nav__toggle md-toggle" data-md-toggle="nav-5" type="checkbox" id="nav-5" checked>
+    
+    <label class="md-nav__link" for="nav-5">
+      Git
+      <span class="md-nav__icon md-icon"></span>
+    </label>
+    <nav class="md-nav" aria-label="Git" data-md-level="1">
+      <label class="md-nav__title" for="nav-5">
+        <span class="md-nav__icon md-icon"></span>
+        Git
+      </label>
+      <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20%E2%80%94%20%ED%95%98%EB%82%98%EC%9D%98%20%EA%B7%B8%EB%A6%BC%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%8A%94%20Git.html" title="0장. 개요 — 하나의 그림으로 보는 Git" class="md-nav__link">
+      0장. 개요 — 하나의 그림으로 보는 Git
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="0장. 개요 - 발표용" class="md-nav__link">
+      0장. 개요 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+  
+
+
+  <li class="md-nav__item md-nav__item--active">
+    
+    <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    
+    
+      <label class="md-nav__link md-nav__link--active" for="__toc">
+        1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기
+        <span class="md-nav__icon md-icon"></span>
+      </label>
+    
+    <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html" title="1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기" class="md-nav__link md-nav__link--active">
+      1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기
+    </a>
+    
+      
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    1.1 버전과 변경
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-actions" class="md-nav__link">
+    1.2. 버전 관리 Actions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-staging" class="md-nav__link">
+    1.3 Staging
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#staging" class="md-nav__link">
+    Staging 영역
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-add-staging" class="md-nav__link">
+    git add: staging으로 보내기
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#staging-git-diff" class="md-nav__link">
+    Staging과 git diff
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#staging_1" class="md-nav__link">
+    왜 staging이 필요한가?
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commit" class="md-nav__link">
+    부록: commit 수정하기
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: commit 수정하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git-commit-amend-commit" class="md-nav__link">
+    git commit --amend: 마지막 commit 수정
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reflog-commit" class="md-nav__link">
+    부록: reflog — 잃어버린 commit 되찾기
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: reflog — 잃어버린 commit 되찾기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reflog" class="md-nav__link">
+    reflog란
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commit_1" class="md-nav__link">
+    잃어버린 commit 되찾기
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reflog_1" class="md-nav__link">
+    reflog의 한계
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gitignore" class="md-nav__link">
+    부록: .gitignore
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: .gitignore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    기본 사용법
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    기존의 규칙을 그대로 쓰기
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    주의할 점
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    왜 중요한가
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hash" class="md-nav__link">
+    부록: 왜 버전 이름으로 hash를 사용할까?
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+    
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="1장. 버전 관리 - 발표용" class="md-nav__link">
+      1장. 버전 관리 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20%E2%80%94%20%EC%9E%91%EC%97%85%EC%9D%98%20%EA%B0%80%EC%A7%80%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EB%8B%B4%EB%8A%94%20%EC%9D%B4%EB%A6%84%ED%91%9C.html" title="2장. 브랜치 — 작업의 가지를 나눠 담는 이름표" class="md-nav__link">
+      2장. 브랜치 — 작업의 가지를 나눠 담는 이름표
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="2%EC%9E%A5.%20%EB%B8%8C%EB%9E%9C%EC%B9%98%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="2장. 브랜치 - 발표용" class="md-nav__link">
+      2장. 브랜치 - 발표용
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%E2%80%94%20%EC%9B%90%EA%B2%A9%EA%B3%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%9D%98%20%EB%B2%84%EC%A0%84%20%EC%B2%B4%EC%9D%B8%20%EC%97%B0%EA%B2%B0.html" title="3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결" class="md-nav__link">
+      3장. 저장소 — 원격과 로컬 저장소의 버전 체인 연결
+    </a>
+  </li>
+
+        
+          
+          
+          
+
+
+  <li class="md-nav__item">
+    <a href="3%EC%9E%A5.%20%EC%A0%80%EC%9E%A5%EC%86%8C%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="3장. 저장소 - 발표용" class="md-nav__link">
+      3장. 저장소 - 발표용
+    </a>
+  </li>
+
+        
+      </ul>
+    </nav>
+  </li>
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    1.1 버전과 변경
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-actions" class="md-nav__link">
+    1.2. 버전 관리 Actions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-staging" class="md-nav__link">
+    1.3 Staging
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#staging" class="md-nav__link">
+    Staging 영역
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-add-staging" class="md-nav__link">
+    git add: staging으로 보내기
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#staging-git-diff" class="md-nav__link">
+    Staging과 git diff
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#staging_1" class="md-nav__link">
+    왜 staging이 필요한가?
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commit" class="md-nav__link">
+    부록: commit 수정하기
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: commit 수정하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git-commit-amend-commit" class="md-nav__link">
+    git commit --amend: 마지막 commit 수정
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reflog-commit" class="md-nav__link">
+    부록: reflog — 잃어버린 commit 되찾기
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: reflog — 잃어버린 commit 되찾기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reflog" class="md-nav__link">
+    reflog란
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commit_1" class="md-nav__link">
+    잃어버린 commit 되찾기
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reflog_1" class="md-nav__link">
+    reflog의 한계
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gitignore" class="md-nav__link">
+    부록: .gitignore
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: .gitignore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    기본 사용법
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    기존의 규칙을 그대로 쓰기
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    주의할 점
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    왜 중요한가
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hash" class="md-nav__link">
+    부록: 왜 버전 이름으로 hash를 사용할까?
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          <div class="md-content">
+            <article class="md-content__inner md-typeset">
+              
+                
+                
+                  <h1>1장. 버전 관리 — 버전을 만들어서 로컬 저장소에 반영하기</h1>
+                
+                <blockquote>
+<p>1장과 2장에서는 Git 이 <strong>버전 관리 시스템</strong>으로서 기능하는 기본 개념을 우선 다룬다. 1장에서는 우선 버전이 무엇인지, 그 버전은 어떻게 만드는지의 개념부터 다룬다.</p>
+</blockquote>
+<h3 id="11">1.1 버전과 변경</h3>
+<p>버전 관리는 버전과 파일 변경이라는 두 개념으로 설명된다. 버전과 파일 변경 중 버전을 먼저 이야기하는 이유는 변경은 기준이 있어야 존재하는 개념이기 대문이다. 저장소에는 고정한 파일 상태인 버전이 있고 사용자는 그 상태에 원하는 변경을 추가한다. Git은 기준 버전의 파일과 현재 파일 상태의 차이를 확인해준다. (status 명령) 이 차이는 내가 반영해서 하나의 버전을 만들 수도 있고 (commit 명령), 마음에 들지 않으면 버릴 수도 있다 (restore 명령).</p>
+<p><strong>버전.</strong> Git은 각 버전을 커밋으로 기록하고, 커밋과 부모 커밋의 연결 관계를 커밋 그래프로 관리한다. 버전은 한 시점의 파일 전체 내용을 가리킨다. 버전의 식별자는 파일 내용에서 자동으로 생성된 SHA 해시로 단순한 문자열이다 (예: <code>a1b2c3d...</code>). <code>git log</code>는 생성된 버전들을 순서대로 보여준다. 아래 예에서 각 버전이 해시 값으로 표시되고, 해시 옆에는 사람이 작성한 commit message가 붙어 있다.</p>
+<div class="highlight"><pre><span></span><code>$ git log --oneline
+i9j0k1l <span class="o">(</span>HEAD -&gt; main<span class="o">)</span> 로그인 기능 추가
+e5f6g7h 설정 파일 정리
+a1b2c3d 최초 커밋
+</code></pre></div>
+
+<p><strong>태그.</strong> 버전의 식별자인 SHA 해시는 사람이 기억하거나 읽기 어렵다. 그래서 배포 시점(<code>v1.0.0</code>)처럼 중요한 버전에 사람이 읽을 수 있는 이름을 붙여 두는 기능이 <strong>태그(tag)</strong>다. 태그는 한 번 지정한 commit에 고정되며, 이후 새 commit이 추가되어도 움직이지 않는다. (commit을 따라 움직이는 이름표인 브랜치와의 차이는 2장에서 다룬다.)</p>
+<p><strong>HEAD.</strong> 현재 작업에서 기준으로 삼는 commit은 <code>HEAD</code>가 가리킨다. 여기서는 HEAD를 변경을 비교하는 기준으로 사용한다. HEAD는 현재 브랜치를 거쳐 commit을 가리키며, 현재 commit은 그 브랜치가 가리키는 commit이다. 이 기준을 옮기는 것이 <code>reset</code>이다. 브랜치와 HEAD의 연결은 2장에서 다룬다.</p>
+<p><strong>변경.</strong> 저장소에 버전이 있다면 내 작업 공간에는 편집 중인 파일들이 있다. Git은 파일을 어떤 방식으로 편집하는지에는 관여하지 않는다. 파일을 어떻게 바꿀지는 작업하는 사람이 정한다. Git이 하는 일은 기준 버전의 파일을 기준으로 현재 작업 파일의 내용에로 변경이 있는지 확인하는 일이다.</p>
+<blockquote>
+<p><strong>변경 = 내 파일 − 기준(HEAD)</strong></p>
+</blockquote>
+<p>변경은 파일 자체의 속성이 아니라 두 상태를 비교해서 정해진다. <code>git status</code>는 변경이 어느 단계에 있는지도 함께 보여준다. </p>
+<table>
+<thead>
+<tr>
+<th align="left"><code>git status</code>에 표시되는 상태</th>
+<th align="left">의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>Changes to be committed</code></td>
+<td align="left">staging된 변경 — 다음 commit에 포함될 준비가 됨</td>
+</tr>
+<tr>
+<td align="left"><code>Changes not staged for commit</code></td>
+<td align="left">작업 파일은 바뀌었지만 staging에는 반영되지 않은 변경</td>
+</tr>
+<tr>
+<td align="left"><code>Untracked files</code></td>
+<td align="left">Git이 아직 추적하지 않는 새 파일</td>
+</tr>
+<tr>
+<td align="left"><code>clean</code></td>
+<td align="left">commit 기준, staging, 작업 파일 사이에 변경이 없음</td>
+</tr>
+<tr>
+<td align="left">staging 은 commit 할 파일을 미리 준비해놓는 개념이다. <code>git add</code>로 다음 commit에 포함할 변경을 staging 영역에 준비할 수 있으며, 기존에 비교할 기준이 없는 새 파일은 untracked`로 표시된다. 자세한 내용은 부록에서 다룬다.</td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+<p>다만 모든 파일을 버전 관리에 넣어야 하는 것은 아니다. 빌드 결과물, 로그, 환경 설정 파일처럼 저장소에 올리지 말아야 할 파일은 <code>.gitignore</code> 파일에 목록으로 지정해 Git이 무시하도록 만들면 더 이상 untracked 로 표시되지 않는다. 이런 성격의 파일은 프로젝트 환경에서 미리 정해진 경우가 많으므로, 기존의 규칙을 그대로 사용하면 편리하다. 상세한 내용은 부록을 참고하라.</p>
+<h3 id="12-actions">1.2. 버전 관리 Actions</h3>
+<p><strong>확인 — <code>git status</code> / <code>git diff</code>.</strong> 내 파일과 기준(HEAD)을 비교해 변경을 감지한다. commit 직후에는 양쪽이 일치하므로 <code>status</code>가 비어 있다. 이 상태를 clean이라고 한다.</p>
+<p><strong>반영 — <code>git commit</code>.</strong> staging 영역(index)이 나타내는 파일 트리로 <strong>새 버전(snapshot)</strong>을 만든다. index에 선택적으로 준비한 변경이 반영되고, 나머지 파일은 기준 상태를 이어받는다. 새 commit을 만들면 그 commit이 현재 작업의 새 기준이 된다. 일반적인 상태에서 HEAD와 branch가 어떻게 이 기준을 가리키는지는 2장에서 설명한다. 새 commit은 만들어질 때 직전 현재 commit을 부모로 기록하므로, commit을 이어서 만들면 <strong>커밋 그래프</strong>에 새 노드가 하나씩 추가된다.</p>
+<div class="highlight"><pre><span></span><code>A (최초 commit) → B (다음 commit) → C (현재 현재 commit)
+</code></pre></div>
+
+<p>이 그림은 현재 현재 commit을 단순히 표시한 것이다. HEAD가 branch를 거쳐 commit을 가리키는 실제 구조는 2장에서 다룬다.</p>
+<p>일반적인 파일 저장과 다른 점은, commit으로 SHA가 붙어야 그 내용을 지정해 되돌릴 수 있다는 것이다.</p>
+<p>commit된 버전은 원칙적으로 불변의 목록에 올라가지만, 실제로는 수정이 가능하다. 마지막 commit의 메시지를 고치거나 파일을 추가하려면 <code>git commit --amend</code>를 쓰고, 아예 이전으로 돌아가서 다시 commit하는 방법은 2장에서 다룬다.</p>
+<blockquote>
+<p>참고: commit은 실제로 <strong>staging 영역에 준비된 변경만</strong> 반영한다. staging을 통해 파일 전체가 아닌 특정 변경만 선택적으로 commit할 수 있다. 자세한 내용은 부록을 참고하라.</p>
+</blockquote>
+<p><strong>취소 — <code>git restore</code>.</strong> 마음에 들지 않는 변경을 작업 파일에서 되돌린다. <code>git restore &lt;file&gt;</code>은 기본적으로 staging 영역에 기록된 내용으로 작업 파일을 복원한다. 아직 staging을 자세히 다루지 않으므로, 이 장에서는 기준 버전(HEAD)의 내용으로 명시해 되돌리는 형태를 사용한다:</p>
+<div class="highlight"><pre><span></span><code>git restore --source<span class="o">=</span>HEAD &lt;file&gt;
+</code></pre></div>
+
+<p>아직 commit되지 않은 변경이 사라지므로 주의한다. 추적하지 않는 파일(untracked)까지 제거하려면 <code>git clean -f</code>를 쓴다. (구 <code>git checkout -- &lt;file&gt;</code>과 같은 역할이며, 최신 Git에서는 역할이 분리된 <code>git restore</code>를 사용한다.)</p>
+<blockquote>
+<p><strong>취소된 내용은 되돌릴 수 없다.</strong> commit되지 않은 수정은 Git이 기록한 적이 없으므로, 덮어쓰면 복구할 수 없다. commit을 자주 하는 이유는 되돌아갈 지점을 SHA로 남기기 위해서다.</p>
+</blockquote>
+<p><strong>태그 — <code>git tag</code>.</strong> 중요한 commit에 고정된 이름표를 붙인다.</p>
+<div class="highlight"><pre><span></span><code>$ git tag v1.0.0                 <span class="c1"># lightweight: 현재 commit에 이름표만 붙임</span>
+$ git tag -a v1.0.0 -m <span class="s2">&quot;v1.0.0&quot;</span>  <span class="c1"># annotated: 작성자·시각·메시지를 담은 별도 객체</span>
+$ git tag                        <span class="c1"># 태그 목록 확인</span>
+$ git show v1.0.0                <span class="c1"># 태그가 가리키는 commit 확인</span>
+</code></pre></div>
+
+<p>배포(release) 버전 표시에는 <strong>annotated tag</strong>를 권장한다. lightweight는 이름만 가리키지만, annotated는 누가 언제 어떤 이유로 찍었는지가 Git 객체로 남기 때문이다. (태그를 원격 저장소에 올리는 방법은 3장에서 다룬다.)</p>
+<p><strong>과거로 돌아가기 — <code>git reset &lt;SHA&gt;</code>.</strong> 파일을 그 시점의 내용으로 바꾼어 보여준다. 이동한 것은 보기만 한 것이므로, 확인한 뒤 <code>git checkout &lt;원래 SHA&gt;</code>로 원래 commit에 돌아온다. <code>checkout</code>과 <code>switch</code>는 브랜치와 detached HEAD를 다루는 명령이므로 2장에서 다룬다.</p>
+<p><code>git checkout &lt;SHA&gt;</code>는 commit(또는 <code>v1.0.0</code> 같은 태그)을 인자로 받아 과거 시점을 보여준다. 이때 작업 중인 브랜치는 옮겨지지 않는다. 브랜치 자체를 옮기는 <code>reset</code>과 그 파일 처리 옵션은 2장에서 다룬다.</p>
+<p><strong><code>reset</code>은 버전을 지우지 않는다.</strong> 기준을 과거 commit으로 옮기면 그 뒤의 commit이 현재 이력에서 보이지 않을 수 있지만, 객체 자체가 즉시 삭제되는 것은 아니다. <code>git reflog</code>에 남은 이동 기록에서 SHA를 찾아 돌아갈 수 있다. 단, <code>--hard</code>가 commit되지 않은 내용을 덮어쓰면 reflog로 복구할 수 없으므로 주의한다.</p>
+<p>commit되지 않은 변경이 있을 때는 <code>reset --hard</code>를 쓰면 파일이 함께 바뀌므로 항상 주의한다. <code>--soft</code>와 <code>--mixed</code>는 파일을 남긴다.</p>
+<h3 id="13-staging">1.3 Staging</h3>
+<p><strong>Staging</strong>은 commit할 변경을 준비하는 단계다. 작업 디렉토리의 모든 변경을 한 번에 commit하는 대신, 어떤 변경을 포함할지 선택적으로 준비할 수 있다.</p>
+<h3 id="staging">Staging 영역</h3>
+<p>Git은 파일을 세 영역으로 관리한다:</p>
+<div class="highlight"><pre><span></span><code>작업 디렉토리  →  staging 영역  →  commit (버전)
+(내가 편집 중)     (commit 대기)     (불변의 기록)
+</code></pre></div>
+
+<ul>
+<li><strong>작업 디렉토리</strong>: 실제로 편집 중인 파일들</li>
+<li><strong>staging 영역</strong>: 다음 commit에 포함될 변경들이 준비된 상태</li>
+<li><strong>commit</strong>: 확정된 버전. 불변의 목록에 저장됨</li>
+</ul>
+<h3 id="git-add-staging"><code>git add</code>: staging으로 보내기</h3>
+<p><code>git add &lt;file&gt;</code>은 작업 디렉토리의 변경을 staging 영역으로 올린다.</p>
+<div class="highlight"><pre><span></span><code>$ git add README.md      <span class="c1"># README.md의 변경을 staging에 준비</span>
+$ git add .              <span class="c1"># 모든 변경을 staging에 준비</span>
+</code></pre></div>
+
+<p><code>git status</code>는 어떤 파일이 staging에 있는지 보여준다:</p>
+<div class="highlight"><pre><span></span><code>Changes to be committed:    ← staging 영역
+  modified:   README.md
+
+Changes not staged for commit:  ← 작업 디렉토리만 변경됨
+  modified:   app.js
+</code></pre></div>
+
+<h3 id="staging-git-diff">Staging과 <code>git diff</code></h3>
+<p>변경이 어느 영역 사이의 차이인지에 따라 diff가 보여주는 내용이 달라진다.</p>
+<table>
+<thead>
+<tr>
+<th align="left">명령</th>
+<th align="left">비교 대상</th>
+<th align="left">보이는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>git diff</code></td>
+<td align="left">staging 영역 ↔ 작업 파일</td>
+<td align="left">아직 <code>git add</code>하지 않은 변경</td>
+</tr>
+<tr>
+<td align="left"><code>git diff --staged</code></td>
+<td align="left">HEAD ↔ staging 영역</td>
+<td align="left">다음 commit에 포함될 변경</td>
+</tr>
+</tbody>
+</table>
+<p>그래서 한 파일을 <code>git add</code>한 뒤 다시 수정하면, staging된 변경과 아직 staging되지 않은 변경이 동시에 존재할 수 있다. <code>git diff</code>는 add 이후의 추가 수정만, <code>git diff --staged</code>는 add된 내용만 보여준다. (<code>--staged</code>는 <code>--cached</code>와 동일하다.)</p>
+<h3 id="staging_1">왜 staging이 필요한가?</h3>
+<p>하나의 작업 세션에서 여러 논리적 변경을 했을 때, 각각 별도의 commit으로 기록하고 싶을 수 있다.</p>
+<p>예를 들어, 버그 수정과 기능 추가를 동시에 했다면:</p>
+<div class="highlight"><pre><span></span><code>$ git add bug-fix.js       <span class="c1"># 버그 수정만 staging</span>
+$ git commit -m <span class="s2">&quot;버그 수정&quot;</span>
+
+$ git add feature.js       <span class="c1"># 기능 추가만 staging</span>
+$ git commit -m <span class="s2">&quot;기능 추가&quot;</span>
+</code></pre></div>
+
+<h2 id="commit">부록: commit 수정하기</h2>
+<p>commit된 버전은 불변의 목록이 된다. 하지만 마지막 commit 의 내용에 대해서는 수정을 허용하는 옵션이 있다.</p>
+<h3 id="git-commit-amend-commit"><code>git commit --amend</code>: 마지막 commit 수정</h3>
+<p>마지막 commit의 메시지를 고치거나 파일을 추가할 때 사용한다.</p>
+<div class="highlight"><pre><span></span><code>$ git commit --amend -m <span class="s2">&quot;새로운 메시지&quot;</span>     <span class="c1"># 메시지 수정</span>
+$ git add forgotten.txt
+$ git commit --amend --no-edit              <span class="c1"># 파일 추가 (메시지 유지)</span>
+</code></pre></div>
+
+<p>파일 내용이 바뀌므로 amend는 새 SHA를 만들어 기존 SHA를 대체한다.</p>
+<h2 id="reflog-commit">부록: reflog — 잃어버린 commit 되찾기</h2>
+<p><code>reset</code>을 하면 commit이 목록에서 사라진다. 하지만 실제로 삭제된 것은 아니다. Git은 <strong>HEAD의 이동 기록</strong>을 별도로 보관하고 있는데, 이것이 <code>reflog</code>다.</p>
+<h3 id="reflog">reflog란</h3>
+<p><code>git log</code>가 버전 목록의 역사를 보여준다면, <code>git reflog</code>는 <strong>HEAD가 어디에 있었는지</strong>의 역사를 보여준다. HEAD가 움직이는 모든 상황(commit, reset, merge, switch 등)에서 기록이 남는다.</p>
+<div class="highlight"><pre><span></span><code>$ git reflog
+a1b2c3d HEAD@<span class="o">{</span><span class="m">0</span><span class="o">}</span>: reset: moving to HEAD~1
+f4e5d6c HEAD@<span class="o">{</span><span class="m">1</span><span class="o">}</span>: commit: 로그인 기능 추가
+i9j0k1l HEAD@<span class="o">{</span><span class="m">2</span><span class="o">}</span>: commit: 설정 파일 정리
+</code></pre></div>
+
+<p>각 줄은 "HEAD가 이 시점에 이 SHA에 있었다"는 기록이다. 왼쪽은 SHA, 오른쪽은 그때 어떤 동작을 했는지 보여준다.</p>
+<h3 id="commit_1">잃어버린 commit 되찾기</h3>
+<p><code>reset --hard</code>로 commit을 "잃어버렸다면" reflog에서 SHA를 찾아 되돌릴 수 있다.</p>
+<div class="highlight"><pre><span></span><code>$ git reflog                     <span class="c1"># 잃어버린 commit의 SHA 확인</span>
+f4e5d6c HEAD@<span class="o">{</span><span class="m">1</span><span class="o">}</span>: commit: 로그인 기능 추가
+$ git reset --hard f4e5d6c       <span class="c1"># 해당 SHA로 HEAD 이동</span>
+</code></pre></div>
+
+<p>commit 목록(<code>git log</code>)에서는 사라졌어도, reflog에 기록이 남아 있는 한 되찾을 수 있다.</p>
+<h3 id="reflog_1">reflog의 한계</h3>
+<p>reflog는 <strong>로컬</strong>에만 존재하며, 일정 기간(기본 90일)이 지나면 삭제된다. 또한 commit되지 않은 변경은 reflog에 기록되지 않으므로, <code>restore --hard</code>로 날린 이름 없는 수정은 되찾을 수 없다.</p>
+<h2 id="gitignore">부록: .gitignore</h2>
+<p><code>.gitignore</code>는 <strong>Git이 추적하지 않을 파일의 목록</strong>을 적어 두는 파일이다. 버전 관리가 필요 없는 파일 — 빌드 결과물(<code>build/</code>, <code>*.o</code>), 로그(<code>*.log</code>), 의존성 폴더(<code>node_modules/</code>), 비밀 정보가 담긴 설정 파일(<code>.env</code>) 등 — 을 저장소에 섞이지 않게 막아준다.</p>
+<h3 id="_1">기본 사용법</h3>
+<p>저장소 루트에 <code>.gitignore</code> 파일을 만들고 한 줄에 하나씩 패턴을 적는다:</p>
+<div class="highlight"><pre><span></span><code># 주석
+*.log          # 모든 .log 파일
+build/         # build 폴더 전체
+temp?.txt      # temp1.txt, tempA.txt 처럼 ? 자리에 문자 하나
+node_modules/
+.env
+</code></pre></div>
+
+<p>패턴 규칙:</p>
+<table>
+<thead>
+<tr>
+<th align="left">패턴</th>
+<th align="left">의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>*.log</code></td>
+<td align="left">임의의 경로에서 모든 <code>.log</code> 파일</td>
+</tr>
+<tr>
+<td align="left"><code>/debug.log</code></td>
+<td align="left">저장소 루트의 <code>debug.log</code>만</td>
+</tr>
+<tr>
+<td align="left"><code>build/</code></td>
+<td align="left"><code>build</code> 폴더와 그 안의 모든 것</td>
+</tr>
+<tr>
+<td align="left"><code>!keep.log</code></td>
+<td align="left">앞 패턴의 제외 — 이 파일은 추적함</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">기존의 규칙을 그대로 쓰기</h3>
+<p>무시할 파일의 목록은 대개 처음부터 고민할 필요가 없다. 언어·프레임워크·빌드 도구마다 관행이 거의 정해져 있고, 그것을 모아 둔 공개 목록이 있다.</p>
+<ul>
+<li><strong><code>github/gitignore</code> 저장소.</strong> GitHub이 운영하는 언어·도구별 <code>.gitignore</code> 모음으로, 사실상의 참조 목록처럼 쓰인다. <code>Python.gitignore</code>, <code>Node.gitignore</code>, <code>Unity.gitignore</code> 같은 파일을 골라 그대로 가져다 쓸 수 있다.</li>
+<li><strong>gitignore.io (toptal.com/developers/gitignore).</strong> 운영체제·에디터·언어·프레임워크를 조합해 하나의 목록으로 생성해 준다. 여러 도구를 함께 쓰는 프로젝트에서 편하다.</li>
+<li><strong>프로젝트 생성 도구가 함께 만드는 경우.</strong> Spring Initializr, <code>create-react-app</code>, Android Studio, Visual Studio의 새 프로젝트 같은 생성기는 해당 스택에 맞는 <code>.gitignore</code>를 같이 만들어 준다. 이 경우 지우고 새로 쓰기보다 그대로 두고 필요한 줄만 더하는 편이 낫다.</li>
+</ul>
+<p>템플릿은 그대로 두면 프로젝트에서 쓰지 않는 패턴까지 포함될 수 있고, 팀이 정한 규칙과 다를 수도 있다. 그래서 <strong>템플릿을 출발점으로 삼고 프로젝트에 맞게 줄이거나 더하는 것</strong>이 일반적이다. 운영체제나 에디터가 만드는 파일(<code>.DS_Store</code>, <code>Thumbs.db</code>, <code>.idea/</code>, <code>.vscode/</code> 등)을 팀 공통 목록에 넣을지, 각자 개인 설정으로 둘지는 팀의 판단에 달려 있다.</p>
+<p>한 가지 주의할 점은 템플릿을 늦게 적용해도 이미 commit된 파일에는 소용이 없다는 것이다 — 아래 「주의할 점」을 참고하라.</p>
+<h3 id="_3">주의할 점</h3>
+<p><code>.gitignore</code>는 <strong>아직 추적하지 않는 파일</strong>에만 적용된다. 이미 commit된 파일은 나중에 <code>.gitignore</code>에 추가해도 계속 추적된다. 이미 추적 중인 파일을 목록에 넣고 싶다면:</p>
+<div class="highlight"><pre><span></span><code>$ git rm --cached &lt;file&gt;    <span class="c1"># 추적 중지 (파일은 남기고 Git 관리에서만 제외)</span>
+</code></pre></div>
+
+<p>이후 해당 파일은 <code>untracked</code>가 되고 <code>.gitignore</code>가 적용된다.</p>
+<h3 id="_4">왜 중요한가</h3>
+<p>빌드 결과물이나 <code>.env</code> 같은 파일이 저장소에 들어가면 commit이 불필요하게 커지고, 특히 비밀 키가 원격에 올라가는 사고로 이어질 수 있다. <code>.gitignore</code>는 무엇을 버전 관리할지 정하는 목록이다.</p>
+<h2 id="hash">부록: 왜 버전 이름으로 hash를 사용할까?</h2>
+<p>Git은 commit을 순번 대신 hash로 식별한다. 같은 commit은 로컬이나 원격 어디에서든 같은 이름으로 확인할 수 있고, 각자 만든 commit을 중앙의 번호 할당 없이 주고받을 수 있다. 그래서 hash는 분산된 저장소와 브랜치 사이에서 commit을 식별하고 연결하기에 알맞다.</p>
+<p>hash는 commit 객체의 데이터에서 계산되므로 파일 내용이 바뀌면 보통 hash도 달라진다. 충돌—서로 다른 데이터가 같은 hash를 갖는 일—은 이론적으로 가능하지만, 실용적인 해시 알고리즘과 Git의 검증·보호 장치로 다룬다. hash는 순번이 아니어서 크기나 모양으로 commit의 순서나 최신 여부를 알 수 없다.</p>
+                
+              
+              
+                
+
+
+  <h2 id="__comments">Comments</h2>
+  <div id="disqus_thread"></div>
+  <script>var disqus_config=function(){this.page.url="https://jonqkim.github.io/Git/1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html",this.page.identifier="Git/1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%B2%84%EC%A0%84%EC%9D%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C%20%EB%A1%9C%EC%BB%AC%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90%20%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0.html"};window.addEventListener("load",function(){var e=document,i=e.createElement("script");i.src="//jongkyu-kim.disqus.com/embed.js",i.setAttribute("data-timestamp",+new Date),(e.head||e.body).appendChild(i)})</script>
+
+              
+            </article>
+          </div>
+        </div>
+      </main>
+      
+        
+<footer class="md-footer">
+  
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid" aria-label="Footer">
+        
+          <a href="0%EC%9E%A5.%20%EA%B0%9C%EC%9A%94%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="0장. 개요 - 발표용" class="md-footer-nav__link md-footer-nav__link--prev" rel="prev">
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
+            </div>
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Previous
+                </span>
+                0장. 개요 - 발표용
+              </div>
+            </div>
+          </a>
+        
+        
+          <a href="1%EC%9E%A5.%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC%20-%20%EB%B0%9C%ED%91%9C%EC%9A%A9.html" title="1장. 버전 관리 - 발표용" class="md-footer-nav__link md-footer-nav__link--next" rel="next">
+            <div class="md-footer-nav__title">
+              <div class="md-ellipsis">
+                <span class="md-footer-nav__direction">
+                  Next
+                </span>
+                1장. 버전 관리 - 발표용
+              </div>
+            </div>
+            <div class="md-footer-nav__button md-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    </div>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-footer-copyright">
+        
+        Made with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    
+      <script src="../assets/javascripts/vendor.77e55a48.min.js"></script>
+      <script src="../assets/javascripts/bundle.aa3f9871.min.js"></script><script id="__lang" type="application/json">{"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing"}</script>
+      
+      <script>
+        app = initialize({
+          base: "..",
+          features: [],
+          search: Object.assign({
+            worker: "../assets/javascripts/worker/search.4ac00218.min.js"
+          }, typeof search !== "undefined" && search)
+        })
+      </script>
+      
+        <script src="../javascripts/config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>
