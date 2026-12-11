@@ -665,7 +665,7 @@
 <h4 id="_1">버전의 분기와 통합</h4>
 <p>1장에서 살펴본 커밋 그래프는 한 줄로 이어질 수도 있고, 같은 커밋에서 여러 갈래로 나뉠 수도 있다.  </p>
 <p>예를 들어서 게임과 같이 복잡한 프로젝트를 진행할 때 모든 작업을 순차적으로 진행할 수는 없다. 사용자 조작도 손봐야 하고 그래픽 애셋도 변경하고 온라인 기능도 추가해야 하는데 작업 각자가 많은 시간을 요구한다면 이들의 순차적인 수행은 비효율을 야기한다. 따라서 Git 은 브랜치를 이용해서 여러 작업을 병렬 수행하고 나중에 통합하는 편리한 절차를 지원한다.</p>
-<p>미리 이야기하자면 내용을 통합하는 일은 git 의 소관이 아니 코드 작성자의 몫이다. git은 버전을 분기하고 통합하는 절차를 지원하는 도구다. 명확해 보이는 내용은 git이 자동으로 통합하기도 하지만, 이는 기계적인 수행이므로 통합된 코드가 의도대로 동작하는지는 git이 보장하지 않는다.</p>
+<p>그러나 유념할 것은, 내용을 통합하는 일은 git 의 소관이 아닌 코드 작성자의 몫이라는 것이다. git은 버전을 분기하고 통합하는 절차를 지원하는 도구다. 명확해 보이는 내용은 git이 자동으로 통합하기도 하지만, 이는 기계적인 수행이므로 통합된 코드가 의도대로 동작하는지는 git이 보장하지 않는다.</p>
 <h4 id="_2">브랜치라는 이름표</h4>
 <p>이와 같은 버전의 분기를 commit만으로 관리하기에는 번거로움이 생긴다. 따라서 commit 에 이름을 붙여놓으면 분기하고 통합할 commit 을 사람이 읽을 수 있는 이름으로 지정하여 편하게 수행할 수 없다. 게다가 이 브랜치의 개념은 다음 장에서 다룰 원격 저장소에서도 그대로 사용되면서 git 전체는 하나의 개념으로 통합 관리가 가능해진다.</p>
 <p>재미있는 점은 브랜치는 commit을 가리키는 이름표에 불과하다는 것이다 그래서 브랜치 생성은 <strong>이름표를 하나 만드는</strong> 아주 가벼운 작업이 된다. 1장에서 본 태그는 특정 commit에 고정된 이름표였지만, 브랜치는 commit을 추가할 때마다 새 commit으로 따라 움직이는 이름표다. 그렇게 작은 정보지만 커밋 그래프에서 부모 커밋을 따라갈 수 있기 때문에, 이름표 하나만으로 브랜치의 이력 전체에 도달할 수 있다. </p>
@@ -755,38 +755,43 @@ A → B → C → D
 <tr>
 <th align="left">명령</th>
 <th align="left">HEAD</th>
-<th align="left">브랜치 이름표</th>
+<th align="left">현재 브랜치 tip</th>
 <th align="left">작업 파일</th>
+<th align="left">결과 상태</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><code>git commit</code></td>
-<td align="left">그대로 <code>main</code>을 가리킴</td>
-<td align="left"><code>main</code>이 새 commit으로 이동</td>
-<td align="left">그대로</td>
+<td align="left"><code>git switch &lt;브랜치&gt;</code></td>
+<td align="left">지정한 브랜치로 전환</td>
+<td align="left">각 브랜치 ref는 그대로</td>
+<td align="left">해당 브랜치 내용으로 교체</td>
+<td align="left">attached</td>
 </tr>
 <tr>
 <td align="left"><code>git reset --soft &lt;SHA&gt;</code></td>
-<td align="left">그대로 <code>main</code>을 가리킴</td>
-<td align="left"><code>main</code>이 <code>&lt;SHA&gt;</code>로 이동</td>
+<td align="left">현재 브랜치를 그대로 가리킴</td>
+<td align="left">현재 브랜치만 <code>&lt;SHA&gt;</code>로 이동</td>
 <td align="left">그대로</td>
+<td align="left">attached</td>
 </tr>
 <tr>
-<td align="left"><code>git switch feature</code></td>
-<td align="left"><code>feature</code>를 가리키도록 변경</td>
-<td align="left">변화 없음</td>
-<td align="left"><code>feature</code>의 내용으로 교체</td>
+<td align="left"><code>git checkout &lt;브랜치&gt;</code></td>
+<td align="left">지정한 브랜치로 전환</td>
+<td align="left">각 브랜치 ref는 그대로</td>
+<td align="left">해당 브랜치 내용으로 교체</td>
+<td align="left">attached</td>
 </tr>
 <tr>
 <td align="left"><code>git checkout &lt;SHA&gt;</code></td>
-<td align="left">브랜치를 거치지 않고 <code>&lt;SHA&gt;</code>를 직접 가리킴 (detached)</td>
-<td align="left">변화 없음</td>
+<td align="left">브랜치를 거치지 않고 <code>&lt;SHA&gt;</code>를 직접 가리킴</td>
+<td align="left">현재 브랜치 ref는 그대로</td>
 <td align="left"><code>&lt;SHA&gt;</code>의 내용으로 교체</td>
+<td align="left"><strong>detached HEAD</strong></td>
 </tr>
 </tbody>
 </table>
-<p>같은 "이동"이어도 <code>reset</code>은 <strong>브랜치가 가리키는 commit</strong>을, <code>checkout</code>은 <strong>HEAD가 보는 자리</strong>를 옮긴다.</p>
+<p><code>switch</code>는 HEAD가 가리키는 브랜치를 바꾸지만, <code>reset</code>은 현재 브랜치 이름이 가리키는 commit을 바꾼다. <code>checkout &lt;브랜치&gt;</code>는 <code>switch &lt;브랜치&gt;</code>와 같은 브랜치 전환을 하고, <code>checkout &lt;SHA&gt;</code>는 브랜치를 벗어나 특정 commit을 직접 보는 detached HEAD 상태로 이동한다.</p>
 <p><strong><code>reset</code>은 현재 브랜치의 타입(tip)을 옮기는 명령이다.</strong> 1장에서는 파일과 staging을 어떻게 남기는지를 정하는 옵션으로 소개했다. 여기서는 그 옵션의 의미를 정리한다.</p>
 <table>
 <thead>
@@ -820,7 +825,13 @@ commit 후:          HEAD → main → D   (A ← B ← D, C는 이력에서 보
 </code></pre></div>
 
 <p><strong>병합 — <code>git merge &lt;이름&gt;</code>.</strong> 다른 브랜치의 commit을 내 브랜치로 통합한다. 경우는 두 가지로 나뉈다.</p>
-<p><strong>fast-forward.</strong> 내 브랜치에만 있는 commit이 없고 상대 이력이 그 뒤에 이어지면, 새 commit 없이 현재 브랜치 tip을 상대 위치로 옮긴다.</p>
+<p><strong>fast-forward.</strong> 내 브랜치에만 있는 commit이 없고 상대 이력이 그 뒤에 이어지면, 합쳐야 할 두 갈래가 존재하지 않는다. 상대의 끝 commit이 이미 내 브랜치의 이력을 그대로 포함하고 있으므로, Git은 새 commit을 만들지 않고 <strong>현재 브랜치 이름표만 상대 위치로 앞으로 당겨(fast-forward)</strong> 옮긴다. (분기 이력을 굳이 남기고 싶다면 <code>--no-ff</code> 옵션으로 강제로 merge commit을 만들 수도 있다.)</p>
+<div class="highlight"><pre><span></span><code>merge 전:  A → B (main, HEAD)
+                ↘ C → D (feature/login)
+
+merge 후:  A → B → C → D (main, HEAD, feature/login)
+</code></pre></div>
+
 <p><strong>merge commit.</strong> 양쪽에 각자의 commit이 있으면, 두 갈래를 모두 부모로 가지는 새 commit을 만든다.</p>
 <div class="highlight"><pre><span></span><code>merge 전:  A → B → C (main, HEAD)
            A → B → D → E (feature/login)

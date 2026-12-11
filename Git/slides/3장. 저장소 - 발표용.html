@@ -228,13 +228,20 @@ section pre code {
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git push origin main
 </code></pre>
 <ul>
-<li>내 목록에 있고 원격에 없는 commit을 보낸다.</li>
-<li>원격이 나보다 앞서 있으면 거절된다.</li>
+<li>내 목록에 있고 원격에 없는 commit을 보내고, 원격의 **이름표(브랜치·태그)**를 옮긴다. (원격 쪽에는 항상 이름표가 필요하다.)</li>
+<li>원격의 현재 commit이 내 이력의 조상이 아니면 거절된다.</li>
 <li>1장의 태그는 일반 push에 포함되지 않으므로 <code>git push origin v1.0.0</code> 또는 <code>git push --tags</code>로 별도 전송한다.</li>
 </ul>
 <h3 id="pull-fetch--merge">pull: fetch + merge</h3>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git pull    <span class="hljs-comment"># = git fetch + git merge</span>
 </code></pre>
+<h3 id="reset-%EB%A1%9C%EC%BB%AC-%EC%88%98%EC%A0%95-%EB%B2%84%EB%A6%AC%EA%B8%B0">reset: 로컬 수정 버리기</h3>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git reset --hard origin/main
+</code></pre>
+<ul>
+<li>로컬 <code>main</code>의 수정을 버리고 <strong>원격 상태(사본)를 기준으로 되돌린다.</strong></li>
+<li>원격에 새 commit이 있을 수 있으므로, 먼저 <code>pull</code>로 최신 원격을 반영한 뒤 작업한다.</li>
+</ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;

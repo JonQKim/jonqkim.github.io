@@ -734,7 +734,7 @@
 </blockquote>
 <h3 id="11">1.1 버전과 변경</h3>
 <p>버전 관리는 버전과 파일 변경이라는 두 개념으로 설명된다. 버전과 파일 변경 중 버전을 먼저 이야기하는 이유는 변경은 기준이 있어야 존재하는 개념이기 대문이다. 저장소에는 고정한 파일 상태인 버전이 있고 사용자는 그 상태에 원하는 변경을 추가한다. Git은 기준 버전의 파일과 현재 파일 상태의 차이를 확인해준다. (status 명령) 이 차이는 내가 반영해서 하나의 버전을 만들 수도 있고 (commit 명령), 마음에 들지 않으면 버릴 수도 있다 (restore 명령).</p>
-<p><strong>버전.</strong> Git은 각 버전을 커밋으로 기록하고, 커밋과 부모 커밋의 연결 관계를 커밋 그래프로 관리한다. 버전은 한 시점의 파일 전체 내용을 가리킨다. 버전의 식별자는 파일 내용에서 자동으로 생성된 SHA 해시로 단순한 문자열이다 (예: <code>a1b2c3d...</code>). <code>git log</code>는 생성된 버전들을 순서대로 보여준다. 아래 예에서 각 버전이 해시 값으로 표시되고, 해시 옆에는 사람이 작성한 commit message가 붙어 있다.</p>
+<p><strong>버전.</strong> Git은 각 버전을 커밋으로 기록하고, 커밋과 부모 커밋의 연결 관계를 커밋 그래프로 관리한다. 버전은 한 시점의 파일 전체 내용을 가리킨다. 버전의 식별자는 파일 내용에서 자동으로 생성된 SHA 해시로 단순한 문자열이다 (예: <code>a1b2c3d...</code>). 원래는 40자리의 긴 문자열이지만, 저장소 안에서 앞부분만으로도 서로 겹칠 확률이 거의 없으므로 보통 앞 7자리 정도로 짧게 줄여 사용한다. <code>git log</code>는 생성된 버전들을 순서대로 보여준다. 아래 예에서 각 버전이 짧은 해시 값으로 표시되고, 해시 옆에는 사람이 작성한 commit message가 붙어 있다.</p>
 <div class="highlight"><pre><span></span><code>$ git log --oneline
 i9j0k1l <span class="o">(</span>HEAD -&gt; main<span class="o">)</span> 로그인 기능 추가
 e5f6g7h 설정 파일 정리
@@ -782,7 +782,7 @@ a1b2c3d 최초 커밋
 <h3 id="12-actions">1.2. 버전 관리 Actions</h3>
 <p><strong>확인 — <code>git status</code> / <code>git diff</code>.</strong> 내 파일과 기준(HEAD)을 비교해 변경을 감지한다. commit 직후에는 양쪽이 일치하므로 <code>status</code>가 비어 있다. 이 상태를 clean이라고 한다.</p>
 <p><strong>반영 — <code>git commit</code>.</strong> staging 영역(index)이 나타내는 파일 트리로 <strong>새 버전(snapshot)</strong>을 만든다. index에 선택적으로 준비한 변경이 반영되고, 나머지 파일은 기준 상태를 이어받는다. 새 commit을 만들면 그 commit이 현재 작업의 새 기준이 된다. 일반적인 상태에서 HEAD와 branch가 어떻게 이 기준을 가리키는지는 2장에서 설명한다. 새 commit은 만들어질 때 직전 현재 commit을 부모로 기록하므로, commit을 이어서 만들면 <strong>커밋 그래프</strong>에 새 노드가 하나씩 추가된다.</p>
-<div class="highlight"><pre><span></span><code>A (최초 commit) → B (다음 commit) → C (현재 현재 commit)
+<div class="highlight"><pre><span></span><code>A (최초 commit) → B (다음 commit) → C (현재 commit)
 </code></pre></div>
 
 <p>이 그림은 현재 현재 commit을 단순히 표시한 것이다. HEAD가 branch를 거쳐 commit을 가리키는 실제 구조는 2장에서 다룬다.</p>

@@ -395,6 +395,26 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#push" class="md-nav__link">
+    부록: push와 이름표 — 왜 원격에는 이름표가 필요한가
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: push와 이름표 — 왜 원격에는 이름표가 필요한가">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amend-push" class="md-nav__link">
+    같은 이름표와 다른 이름표: amend가 push에서 거절되는 이유
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -465,6 +485,26 @@
   <a href="#_1" class="md-nav__link">
     부록: 하루의 흐름
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#push" class="md-nav__link">
+    부록: push와 이름표 — 왜 원격에는 이름표가 필요한가
+  </a>
+  
+    <nav class="md-nav" aria-label="부록: push와 이름표 — 왜 원격에는 이름표가 필요한가">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amend-push" class="md-nav__link">
+    같은 이름표와 다른 이름표: amend가 push에서 거절되는 이유
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -614,7 +654,7 @@ $ git commit               <span class="c1"># merge commit 완성</span>
 
 <p>즉, conflict가 있으면 <code>merge</code>는 단일 명령이 아니라 <strong>merge + 수정 + add + commit</strong>의 다단계 과정이 된다.</p>
 <p><strong>fast-forward</strong>: 현재 브랜치에만 있는 새 commit이 없고 상대 이력이 그 뒤에 이어지면, 새 commit 없이 현재 branch tip을 상대 위치로 옮긴다. attached 상태에서는 HEAD ref는 현재 브랜치를 계속 가리킨다.</p>
-<p><strong>push — <code>git push</code>.</strong> <strong>내 목록에 있는데 원격에 아직 없는 버전들</strong>을 전송한다.</p>
+<p><strong>push — <code>git push</code>.</strong> <strong>내 목록에 있는데 원격에 아직 없는 버전들</strong>을 전송하고, 원격 저장소의 <strong>특정 이름표(브랜치 또는 태그)</strong>를 그 commit으로 옮긴다. 로컬의 <code>commit</code>은 브랜치 없이(detached HEAD)도 만들 수 있지만, <code>push</code>는 원격에 남길 이름표를 반드시 지정해야 한다.</p>
 <div class="highlight"><pre><span></span><code>$ git push origin main
 </code></pre></div>
 
@@ -640,7 +680,7 @@ $ git commit               <span class="c1"># merge commit 완성</span>
 </tr>
 </tbody>
 </table>
-<p>fetch한 뒤 <code>origin/main</code>이 현재 로컬 branch tip보다 앞서 있고 로컬 이력이 그 tip을 포함하지 않으면, 일반적인 push는 거절된다. 원격 branch tip을 덮어써 다른 commit을 잃게 만들 수 있기 때문이다. <code>origin/main</code>은 로컬 기록이므로, 최신 원격 상태를 확인하려면 push 전에 fetch해야 한다.</p>
+<p>원격 브랜치가 가리키는 현재 commit이 내가 보내려는 commit의 조상(이전 이력)이 아니면, 일반적인 push는 거절된다(<code>non-fast-forward</code>). 그대로 밀어 넣으면 원격에 이미 있던 commit이 이력에서 떨어져 나가기 때문이다. 다른 사람이 원격에 새 commit을 올렸을 때뿐 아니라, 이미 올린 commit을 로컬에서 <code>amend</code>나 <code>rebase</code>로 고쳤을 때도 같은 이유로 거절된다. <code>origin/main</code>은 로컬 기록이므로, 최신 원격 상태를 확인하려면 push 전에 fetch해야 한다.</p>
 <div class="highlight"><pre><span></span><code>push 거절 → git pull(=fetch+merge) → git push 재시도
 </code></pre></div>
 
@@ -672,6 +712,24 @@ $ git push                            <span class="c1"># 내 새 버전을 원�
 </code></pre></div>
 
 <p>명령의 순서는 각 명령이 어느 기준을 어떻게 움직이는지에서 정해진다.</p>
+<h2 id="push">부록: push와 이름표 — 왜 원격에는 이름표가 필요한가</h2>
+<p>로컬에서는 <code>git checkout &lt;SHA&gt;</code> 같은 detached HEAD 상태에서도 새 commit을 만들 수 있다. 하지만 그 상태에서 그냥 <code>git push</code>를 실행하면 어떤 원격 브랜치를 옮겨야 할지 알 수 없어 실패한다. 원격 저장소에는 이름표 없이 commit만 덩그러니 올려둘 수 없기 때문이다.</p>
+<p>다만 로컬 쪽이 꼭 브랜치일 필요는 없다. <strong>원격에 붙일 이름표(브랜치나 태그)</strong>를 직접 지정하면 detached HEAD에서도 push할 수 있다.</p>
+<div class="highlight"><pre><span></span><code>$ git push origin HEAD:refs/heads/my-branch
+</code></pre></div>
+
+<h3 id="amend-push">같은 이름표와 다른 이름표: <code>amend</code>가 push에서 거절되는 이유</h3>
+<p><code>amend</code>로 commit을 고치면 기존 commit <code>C</code>가 덮어써지는 것이 아니라, 같은 부모 <code>B</code>에서 새 commit <code>C'</code>가 갈라져 나온다.</p>
+<div class="highlight"><pre><span></span><code>      ┌→ C   (원격의 main이 가리키는 commit)
+A → B ┤
+      └→ C&#39;  (로컬의 main이 가리키는 새 commit)
+</code></pre></div>
+
+<p>커밋 그래프 안에서는 브랜치로 분기한 것과 같다. 차이는 <strong>어느 이름표를 옮기느냐</strong>뿐이다.</p>
+<ul>
+<li><strong>같은 이름표(<code>main</code>)로 push</strong>: 원격의 <code>main</code>을 <code>C</code>에서 <code>C'</code>로 옮기라는 요청이다. <code>C</code>가 <code>C'</code>의 조상이 아니므로 일반 push는 거절되고 <code>--force-with-lease</code>가 필요하다.</li>
+<li><strong>다른 이름표(<code>other-branch</code>)로 push</strong>: 원격의 <code>main</code>은 <code>C</code>에 둔 채 새 이름표를 <code>C'</code>에 붙이므로, force 없이도 분기된 상태로 올라간다.</li>
+</ul>
                 
               
               
