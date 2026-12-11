@@ -84,7 +84,7 @@ $ git <span class="hljs-built_in">log</span> --oneline
 c3c3c3c (HEAD -&gt; main, feature/login) 로그인 화면 기본 구조
 </code></pre>
 <ul>
-<li>이름표 하나로 이력 전체에 도달한다.</li>
+<li><strong>이름표 하나로 이력 전체에 도달한다.</strong> 브랜치는 마지막 커밋만 가리키지만, 그 커밋이 부모 커밋을, 부모 커밋이 또 그 부모 커밋을 가리키므로 <strong>자손 커밋에서 부모 방향으로 계속 따라가면 전체 이력을 읽을 수 있다.</strong></li>
 <li>브랜치 생성은 이름표를 하나 만드는 가벼운 작업이다.</li>
 <li>1장의 태그는 특정 commit에 고정되지만, 브랜치는 새 commit을 따라 움직인다.</li>
 </ul>
@@ -191,7 +191,7 @@ section pre code {
   background: transparent !important;
 }
 ;" data-marpit-pagination-total="14">
-<h3 id="22-%EB%B8%8C%EB%9E%9C%EC%B9%98-actions-15">2.2 브랜치 Actions (1/5)</h3>
+<h3 id="22-%EB%B8%8C%EB%9E%9C%EC%B9%98-actions-17">2.2 브랜치 Actions (1/7)</h3>
 <h2 id="%EB%B8%8C%EB%9E%9C%EC%B9%98-actions">브랜치 Actions</h2>
 <table>
 <thead>
@@ -203,7 +203,7 @@ section pre code {
 <tbody>
 <tr>
 <td style="text-align:left"><code>git switch -c &lt;이름&gt;</code></td>
-<td style="text-align:left">현재 commit에 새 이름표를 붙이고 그리로 이동</td>
+<td style="text-align:left">현재 commit에 새 브랜치 이름표를 붙이고 그리로 이동</td>
 </tr>
 <tr>
 <td style="text-align:left"><code>git switch &lt;이름&gt;</code></td>
@@ -215,7 +215,7 @@ section pre code {
 </tr>
 <tr>
 <td style="text-align:left"><code>git branch -d &lt;이름&gt;</code></td>
-<td style="text-align:left">이름표만 떼어낸다 (commit은 남음)</td>
+<td style="text-align:left">브랜치 이름표만 떼어낸다 (commit은 남음)</td>
 </tr>
 </tbody>
 </table>
@@ -260,32 +260,25 @@ section pre code {
 <td style="text-align:left">attached</td>
 </tr>
 <tr>
+<td style="text-align:left"><code>switch --detach &lt;SHA&gt;</code></td>
+<td style="text-align:left"><code>&lt;SHA&gt;</code>를 직접 가리킴</td>
+<td style="text-align:left">변화 없음</td>
+<td style="text-align:left">교체</td>
+<td style="text-align:left"><strong>detached</strong></td>
+</tr>
+<tr>
 <td style="text-align:left"><code>reset --soft &lt;SHA&gt;</code></td>
 <td style="text-align:left">현재 브랜치 그대로</td>
 <td style="text-align:left"><code>&lt;SHA&gt;</code>로 이동</td>
 <td style="text-align:left">그대로</td>
 <td style="text-align:left">attached</td>
 </tr>
-<tr>
-<td style="text-align:left"><code>checkout &lt;브랜치&gt;</code></td>
-<td style="text-align:left">다른 브랜치로 전환</td>
-<td style="text-align:left">변화 없음</td>
-<td style="text-align:left">교체</td>
-<td style="text-align:left">attached</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>checkout &lt;SHA&gt;</code></td>
-<td style="text-align:left"><code>&lt;SHA&gt;</code>를 직접 가리킴</td>
-<td style="text-align:left">변화 없음</td>
-<td style="text-align:left">교체</td>
-<td style="text-align:left"><strong>detached</strong></td>
-</tr>
 </tbody>
 </table>
 <ul>
 <li><code>switch</code>: HEAD가 가리키는 <strong>브랜치</strong>를 바꾼다.</li>
 <li><code>reset</code>: 현재 브랜치가 가리키는 <strong>commit</strong>을 바꾼다.</li>
-<li><code>checkout &lt;SHA&gt;</code>: 브랜치를 벗어나 특정 commit을 직접 본다.</li>
+<li><code>switch --detach &lt;SHA&gt;</code>: 브랜치를 벗어나 특정 commit을 직접 본다.</li>
 </ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="default" data-style="section pre {
@@ -451,8 +444,8 @@ section pre code {
 <thead>
 <tr>
 <th style="text-align:left">옵션</th>
-<th style="text-align:left">HEAD</th>
 <th style="text-align:left">브랜치 tip</th>
+<th style="text-align:left">staging</th>
 <th style="text-align:left">파일</th>
 <th style="text-align:left">의미</th>
 </tr>
@@ -468,7 +461,7 @@ section pre code {
 <tr>
 <td style="text-align:left"><code>--mixed</code> (기본)</td>
 <td style="text-align:left">이동</td>
-<td style="text-align:left">유지</td>
+<td style="text-align:left">해제</td>
 <td style="text-align:left">유지</td>
 <td style="text-align:left">staging만 해제, 파일은 유지</td>
 </tr>

@@ -734,7 +734,7 @@
 </blockquote>
 <h3 id="11">1.1 버전과 변경</h3>
 <p>버전 관리는 버전과 파일 변경이라는 두 개념으로 설명된다. 버전과 파일 변경 중 버전을 먼저 이야기하는 이유는 변경은 기준이 있어야 존재하는 개념이기 대문이다. 저장소에는 고정한 파일 상태인 버전이 있고 사용자는 그 상태에 원하는 변경을 추가한다. Git은 기준 버전의 파일과 현재 파일 상태의 차이를 확인해준다. (status 명령) 이 차이는 내가 반영해서 하나의 버전을 만들 수도 있고 (commit 명령), 마음에 들지 않으면 버릴 수도 있다 (restore 명령).</p>
-<p><strong>버전.</strong> Git은 각 버전을 커밋으로 기록하고, 커밋과 부모 커밋의 연결 관계를 커밋 그래프로 관리한다. 버전은 한 시점의 파일 전체 내용을 가리킨다. 버전의 식별자는 파일 내용에서 자동으로 생성된 SHA 해시로 단순한 문자열이다 (예: <code>a1b2c3d...</code>). 원래는 40자리의 긴 문자열이지만, 저장소 안에서 앞부분만으로도 서로 겹칠 확률이 거의 없으므로 보통 앞 7자리 정도로 짧게 줄여 사용한다. <code>git log</code>는 생성된 버전들을 순서대로 보여준다. 아래 예에서 각 버전이 짧은 해시 값으로 표시되고, 해시 옆에는 사람이 작성한 commit message가 붙어 있다.</p>
+<p><strong>버전.</strong> Git은 각 버전을 커밋으로 기록한다. 각 커밋은 바로 이전 커밋인 <strong>부모 커밋(parent)</strong>을 가리키고, 그 부모를 가리키는 다음 커밋은 <strong>자식/자손 커밋(child/descendant)</strong>이 된다. 이 연결 관계 전체가 <strong>커밋 그래프</strong>다. (merge commit은 부모가 둘이다.) 버전은 한 시점의 파일 전체 내용을 가리킨다. 버전의 식별자는 파일 내용에서 자동으로 생성된 SHA 해시로 단순한 문자열이다 (예: <code>a1b2c3d...</code>). 원래는 40자리의 긴 문자열이지만, 저장소 안에서 앞부분만으로도 서로 겹칠 확률이 거의 없으므로 보통 앞 7자리 정도로 짧게 줄여 사용한다. <code>git log</code>는 생성된 버전들을 순서대로 보여준다. 아래 예에서 각 버전이 짧은 해시 값으로 표시되고, 해시 옆에는 사람이 작성한 commit message가 붙어 있다.</p>
 <div class="highlight"><pre><span></span><code>$ git log --oneline
 i9j0k1l <span class="o">(</span>HEAD -&gt; main<span class="o">)</span> 로그인 기능 추가
 e5f6g7h 설정 파일 정리
@@ -780,8 +780,8 @@ a1b2c3d 최초 커밋
 </table>
 <p>다만 모든 파일을 버전 관리에 넣어야 하는 것은 아니다. 빌드 결과물, 로그, 환경 설정 파일처럼 저장소에 올리지 말아야 할 파일은 <code>.gitignore</code> 파일에 목록으로 지정해 Git이 무시하도록 만들면 더 이상 untracked 로 표시되지 않는다. 이런 성격의 파일은 프로젝트 환경에서 미리 정해진 경우가 많으므로, 기존의 규칙을 그대로 사용하면 편리하다. 상세한 내용은 부록을 참고하라.</p>
 <h3 id="12-actions">1.2. 버전 관리 Actions</h3>
-<p><strong>확인 — <code>git status</code> / <code>git diff</code>.</strong> 내 파일과 기준(HEAD)을 비교해 변경을 감지한다. commit 직후에는 양쪽이 일치하므로 <code>status</code>가 비어 있다. 이 상태를 clean이라고 한다.</p>
-<p><strong>반영 — <code>git commit</code>.</strong> staging 영역(index)이 나타내는 파일 트리로 <strong>새 버전(snapshot)</strong>을 만든다. index에 선택적으로 준비한 변경이 반영되고, 나머지 파일은 기준 상태를 이어받는다. 새 commit을 만들면 그 commit이 현재 작업의 새 기준이 된다. 일반적인 상태에서 HEAD와 branch가 어떻게 이 기준을 가리키는지는 2장에서 설명한다. 새 commit은 만들어질 때 직전 현재 commit을 부모로 기록하므로, commit을 이어서 만들면 <strong>커밋 그래프</strong>에 새 노드가 하나씩 추가된다.</p>
+<p><strong>확인 — <code>git status</code> / <code>git diff</code>.</strong> 내 파일과 기준(HEAD)을 비교해 변경을 감지한다. commit 직후나 다른 브랜치·커밋으로 이동(<code>switch</code>/<code>checkout</code>)한 직후에는 양쪽이 일치하므로 <code>status</code>가 비어 있다. 이 상태를 clean이라고 한다.</p>
+<p><strong>반영 — <code>git commit</code>.</strong> staging 영역(index)이 나타내는 파일 트리로 <strong>새 버전</strong>(snapshot)을 만든다. index에 선택적으로 준비한 변경이 반영되고, 나머지 파일은 기준 상태를 이어받는다. 새 commit을 만들면 그 commit이 현재 작업의 새 기준이 된다. 일반적인 상태에서 HEAD와 branch가 어떻게 이 기준을 가리키는지는 2장에서 설명한다. 새 commit은 만들어질 때 직전 현재 commit을 부모로 기록하므로, commit을 이어서 만들면 <strong>커밋 그래프</strong>에 새 노드가 하나씩 추가된다.</p>
 <div class="highlight"><pre><span></span><code>A (최초 commit) → B (다음 commit) → C (현재 commit)
 </code></pre></div>
 
@@ -806,9 +806,9 @@ $ git tag                        <span class="c1"># 태그 목록 확인</span>
 $ git show v1.0.0                <span class="c1"># 태그가 가리키는 commit 확인</span>
 </code></pre></div>
 
-<p>배포(release) 버전 표시에는 <strong>annotated tag</strong>를 권장한다. lightweight는 이름만 가리키지만, annotated는 누가 언제 어떤 이유로 찍었는지가 Git 객체로 남기 때문이다. (태그를 원격 저장소에 올리는 방법은 3장에서 다룬다.)</p>
-<p><strong>과거로 돌아가기 — <code>git reset &lt;SHA&gt;</code>.</strong> 파일을 그 시점의 내용으로 바꾼어 보여준다. 이동한 것은 보기만 한 것이므로, 확인한 뒤 <code>git checkout &lt;원래 SHA&gt;</code>로 원래 commit에 돌아온다. <code>checkout</code>과 <code>switch</code>는 브랜치와 detached HEAD를 다루는 명령이므로 2장에서 다룬다.</p>
-<p><code>git checkout &lt;SHA&gt;</code>는 commit(또는 <code>v1.0.0</code> 같은 태그)을 인자로 받아 과거 시점을 보여준다. 이때 작업 중인 브랜치는 옮겨지지 않는다. 브랜치 자체를 옮기는 <code>reset</code>과 그 파일 처리 옵션은 2장에서 다룬다.</p>
+<p>배포(release) 버전 표시에는 <strong>annotated tag</strong>를 권장한다. lightweight는 이름만 가리키지만, annotated는 누가 언제 어떤 이유로 찍었는지가 Git 객체로 남기 때문이다. (태그를 원격 저장소에 올리는 방법은 3장에서 다룬다.) 참고로 GitHub는 이 태그를 바탕으로 <strong>Release</strong> 기능을 제공해, 제목·릴리스 노트·소스코드 아카이브·빌드 파일 첨부 등을 붙일 수 있다. 태그 자체는 Git의 이름표지만, Release는 그 이름표를 중심으로 배포 정보를 보여주는 GitHub의 추가 기능이다.</p>
+<p><strong>과거로 돌아가기 — <code>git reset &lt;SHA&gt;</code>.</strong> 파일을 그 시점의 내용으로 바꾼어 보여준다. 이동한 것은 보기만 한 것이므로, 확인한 뒤 <code>git switch --detach &lt;원래 SHA&gt;</code>로 원래 commit에 돌아온다. <code>checkout</code>과 <code>switch</code>는 브랜치와 detached HEAD를 다루는 명령이므로 2장에서 다룬다.</p>
+<p><code>git switch --detach &lt;SHA&gt;</code>는 commit(또는 <code>v1.0.0</code> 같은 태그)을 인자로 받아 과거 시점을 보여준다. 이때 작업 중인 브랜치는 옮겨지지 않는다. 브랜치 자체를 옮기는 <code>reset</code>과 그 파일 처리 옵션은 2장에서 다룬다. (구 <code>git checkout &lt;SHA&gt;</code>도 같은 동작이며, 최신 Git에서는 <code>switch --detach</code>를 권장한다.)</p>
 <p><strong><code>reset</code>은 버전을 지우지 않는다.</strong> 기준을 과거 commit으로 옮기면 그 뒤의 commit이 현재 이력에서 보이지 않을 수 있지만, 객체 자체가 즉시 삭제되는 것은 아니다. <code>git reflog</code>에 남은 이동 기록에서 SHA를 찾아 돌아갈 수 있다. 단, <code>--hard</code>가 commit되지 않은 내용을 덮어쓰면 reflog로 복구할 수 없으므로 주의한다.</p>
 <p>commit되지 않은 변경이 있을 때는 <code>reset --hard</code>를 쓰면 파일이 함께 바뀌므로 항상 주의한다. <code>--soft</code>와 <code>--mixed</code>는 파일을 남긴다.</p>
 <h3 id="13-staging">1.3 Staging</h3>
