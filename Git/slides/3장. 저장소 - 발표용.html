@@ -85,7 +85,11 @@ origin  git@github.com:me/repo.git (push)
 </code></pre>
 <ul>
 <li>이 별명은 <code>origin/main</code>처럼 브랜치 앞의 <strong>네임스페이스</strong>로 쓰여, 어느 원격 저장소의 브랜치인지 구분한다. (<code>refs/remotes/origin/main</code>)</li>
+<li>로컬 브랜치도 사실은 <code>refs/heads/main</code>처럼 네임스페이스 안에 있다. Git이 <code>heads/</code>를 생략해 주기 때문에 우리는 그냥 <code>main</code>으로 쓴다.</li>
 <li>원격을 여러 개 등록하면 <code>origin/main</code>, <code>upstream/main</code>처럼 별명별로 나뉜다.</li>
+<li><code>upstream</code>은 fork해 온 <strong>원래 저장소</strong>의 별명으로 관례적으로 쓰인다. fork로 작업할 때 원래 저장소의 최신 변경을 받아올 때 사용한다.</li>
+<li>보통 upstream(원본 저장소)에는 push 권한이 없다. 내 변경은 origin(내 fork)에 push한 뒤 PR로 보낸다.</li>
+<li>로컬 브랜치에 **upstream(추적 브랜치)**을 지정하면 <code>git push</code>만으로 어느 원격 브랜치로 보낼지 자동으로 정해진다. <code>git push -u origin main</code>으로 지정한다.</li>
 <li>같은 이름 <code>origin</code>이라도 사람마다 가리키는 저장소가 다르며, 이름은 바꿀 수 있다.</li>
 </ul>
 </section>
@@ -109,7 +113,7 @@ section pre code {
 }
 ;" data-marpit-pagination-total="11">
 <h3 id="31-%EC%9B%90%EA%B2%A9-%EC%A0%80%EC%9E%A5%EC%86%8C%EC%99%80-%EB%A1%9C%EC%BB%AC-%EC%A0%80%EC%9E%A5%EC%86%8C-34">3.1 원격 저장소와 로컬 저장소 (3/4)</h3>
-<h2 id="%EC%9D%B4%EB%A6%84%ED%91%9C-%EB%91%90-%EA%B0%9C%EB%A7%8C-%EB%8B%A4%EB%A5%B8%EB%8B%A4">이름표 두 개만 다른다</h2>
+<h2 id="%EB%B9%84%EA%B5%90-%EA%B8%B0%EC%A4%80%EC%9D%80-%EB%91%98%EC%9D%B4%EB%8B%A4--%EB%82%B4-%EA%B8%B0%EC%A4%80%EA%B3%BC-%EC%9B%90%EA%B2%A9-%EC%82%AC%EB%B3%B8">비교 기준은 둘이다 — 내 기준과 원격 사본</h2>
 <table>
 <thead>
 <tr>

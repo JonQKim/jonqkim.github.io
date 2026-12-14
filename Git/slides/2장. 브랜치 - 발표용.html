@@ -280,6 +280,15 @@ section pre code {
 <li><code>reset</code>: 현재 브랜치가 가리키는 <strong>commit</strong>을 바꾼다.</li>
 <li><code>switch --detach &lt;SHA&gt;</code>: 브랜치를 벗어나 특정 commit을 직접 본다.</li>
 </ul>
+<p>detached 상태에서 <code>git status</code> 출력 예:</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git status
+HEAD detached at a1b2c3d
+nothing to commit, working tree clean
+</code></pre>
+<p><code>git log</code>에서도 단서가 보인다. <code>HEAD</code>에 브랜치 이름이 함께 표시되지 않으면 detached 상태다.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git <span class="hljs-built_in">log</span> --oneline
+a1b2c3d (HEAD) 로그인 기능 추가
+</code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -401,6 +410,10 @@ section pre code {
 </thead>
 <tbody>
 <tr>
+<td style="text-align:left">공유된 commit의 SHA를 바꿔도 되는가</td>
+<td style="text-align:left">안 된다 → merge / 상관없다 → rebase</td>
+</tr>
+<tr>
 <td style="text-align:left">이력의 모양을 남길 필요가 있는가</td>
 <td style="text-align:left">merge</td>
 </tr>
@@ -408,16 +421,9 @@ section pre code {
 <td style="text-align:left">내 commit이 많은가</td>
 <td style="text-align:left">merge (rebase는 commit마다 conflict)</td>
 </tr>
-<tr>
-<td style="text-align:left">이미 공유된 이력인가</td>
-<td style="text-align:left">merge</td>
-</tr>
-<tr>
-<td style="text-align:left">아직 공유하지 않은 내 브랜치, commit 수가 적음</td>
-<td style="text-align:left">rebase</td>
-</tr>
 </tbody>
 </table>
+<p>&quot;변경&quot;은 기존 commit을 고치는 것이 아니라, SHA가 다른 새 commit으로 대체된다는 뜻이다.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
