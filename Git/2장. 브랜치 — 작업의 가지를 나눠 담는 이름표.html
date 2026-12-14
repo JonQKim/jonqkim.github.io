@@ -868,7 +868,7 @@ $ git rebase --continue
 <p><strong>어느 쪽을 고를 것인가.</strong> 기준은 세 가지다.</p>
 <p>첫째, <strong>이력의 모양을 남길 필요가 있는가.</strong> 여러 사람이 함께 보는 이력이라면 갈라졌다 합쳐진 과정 자체가 정보가 된다. merge는 그 과정을 그대로 남긴다.</p>
 <p>둘째, <strong>내 commit이 몇 개인가.</strong> rebase는 내 commit마다 conflict 해결을 되풀이한다. commit이 많고 상대 변경도 크면 해결 횟수가 그대로 늘어난다. 이때는 merge가 낫다.</p>
-<p>셋째, <strong>이미 공유된 이력인가.</strong> push한 commit을 rebase하면 다른 사람의 이력과 SHA가 어긋난다. 공유된 브랜치는 merge를 쓴다.</p>
+<p>셋째, <strong>공유된 commit의 SHA를 바꿔도 되는가.</strong> rebase는 기존 commit을 고치는 것이 아니라 SHA가 다른 새 commit으로 대체한다. 이미 push한 commit을 rebase하면 다른 사람의 이력과 SHA가 어긋나므로, 공유된 브랜치는 merge를 쓴다.</p>
 <p>반대로 rebase가 나은 경우는 명확하다. 아직 공유하지 않은 내 브랜치이고, commit 수가 적고, 이력이 한 줄로 정리되어 있는 편이 읽기 좋을 때다.</p>
 <p><strong>삭제 — <code>git branch -d &lt;이름&gt;</code>.</strong> 병합이 끝난 이름표는 역할이 끝난다. 삭제는 이름표만 떼는 것이므로 commit은 남는다. (병합되지 않은 브랜치는 실수 방지를 위해 삭제를 거부한다. <code>-D</code>로 강제할 수 있다.)</p>
 <h3 id="23">2.3 네 줄 요약</h3>
@@ -921,6 +921,17 @@ $ git rebase --continue
 <h2 id="detached-head">부록: Detached HEAD</h2>
 <p>일반적인 attached 상태에서 HEAD는 현재 브랜치를 가리키고, 브랜치는 하나의 commit(tip)을 가리킨다. <code>git checkout &lt;SHA&gt;</code>(또는 <code>git switch --detach &lt;SHA&gt;</code>)로 특정 commit에 직접 전환하면 HEAD가 브랜치를 거치지 않고 그 commit을 직접 가리킨다. 이를 <strong>detached HEAD 상태</strong>라고 한다. HEAD가 가리키는 commit을 가리키는 브랜치 이름이 없으므로, 이 상태에서 새 commit을 만들면 그 commit을 찾아갈 이름표가 없게 된다. 이때는 branch tip을 옮기는 대신 HEAD 자체가 현재 commit을 나타낸다.</p>
 <div class="highlight"><pre><span></span><code>git switch --detach &lt;commit&gt;
+</code></pre></div>
+
+<p>detached 상태의 <code>git status</code> 출력 예:</p>
+<div class="highlight"><pre><span></span><code>$ git status
+HEAD detached at a1b2c3d
+nothing to commit, working tree clean
+</code></pre></div>
+
+<p><code>git log</code>에서도 단서가 보인다. attached 상태에서는 <code>(HEAD -&gt; main)</code>처럼 브랜치 이름이 함께 표시되는데, detached 상태에서는 <code>(HEAD)</code>만 보인다.</p>
+<div class="highlight"><pre><span></span><code>$ git log --oneline
+a1b2c3d <span class="o">(</span>HEAD<span class="o">)</span> 로그인 기능 추가
 </code></pre></div>
 
 <p>이 상태에서도 파일을 살펴보거나 임시로 작업할 수 있다. 다만 detached HEAD에서 새 commit을 만들면, 그 commit을 가리키는 브랜치 이름표가 없다. 다른 브랜치로 이동하면 해당 commit을 찾기 어려워질 수 있으므로, 작업을 보존하려면 현재 위치에서 브랜치를 만들어 연결한다:</p>
