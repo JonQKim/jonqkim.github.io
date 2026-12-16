@@ -470,6 +470,13 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    부록: Git과 블록체인
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -710,6 +717,13 @@
         <li class="md-nav__item">
   <a href="#hash" class="md-nav__link">
     부록: 왜 버전 이름으로 hash를 사용할까?
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    부록: Git과 블록체인
   </a>
   
 </li>
@@ -962,6 +976,63 @@ node_modules/
 <h2 id="hash">부록: 왜 버전 이름으로 hash를 사용할까?</h2>
 <p>Git은 commit을 순번 대신 hash로 식별한다. 같은 commit은 로컬이나 원격 어디에서든 같은 이름으로 확인할 수 있고, 각자 만든 commit을 중앙의 번호 할당 없이 주고받을 수 있다. 그래서 hash는 분산된 저장소와 브랜치 사이에서 commit을 식별하고 연결하기에 알맞다.</p>
 <p>hash는 commit 객체의 데이터에서 계산되므로 파일 내용이 바뀌면 보통 hash도 달라진다. 충돌—서로 다른 데이터가 같은 hash를 갖는 일—은 이론적으로 가능하지만, 실용적인 해시 알고리즘과 Git의 검증·보호 장치로 다룬다. hash는 순번이 아니어서 크기나 모양으로 commit의 순서나 최신 여부를 알 수 없다.</p>
+<h2 id="git">부록: Git과 블록체인</h2>
+<p>Git은 블록체인과 구조가 많이 닮았다.</p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Git</th>
+<th align="left">블록체인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>식별자</strong></td>
+<td align="left">commit의 SHA = 내용에서 계산</td>
+<td align="left">블록 해시 = 블록 내용에서 계산</td>
+</tr>
+<tr>
+<td align="left"><strong>연결 구조</strong></td>
+<td align="left">commit이 부모 commit의 SHA를 가리킴</td>
+<td align="left">블록이 이전 블록의 해시를 가리킴</td>
+</tr>
+<tr>
+<td align="left"><strong>과거 변경의 파급</strong></td>
+<td align="left">옛 commit을 고치면 자손 commit의 SHA가 모두 바뀜</td>
+<td align="left">옛 블록을 고치면 이후 블록 해시가 모두 무효</td>
+</tr>
+<tr>
+<td align="left"><strong>분산 사본</strong></td>
+<td align="left">clone하면 전체 이력을 복제</td>
+<td align="left">모든 노드가 전체 원장을 보관</td>
+</tr>
+<tr>
+<td align="left"><strong>같은 이름 = 같은 내용</strong></td>
+<td align="left">같은 SHA는 같은 내용의 보증</td>
+<td align="left">같은 해시는 같은 블록의 보증</td>
+</tr>
+<tr>
+<td align="left"><strong>갈라짐</strong></td>
+<td align="left">branch / fork</td>
+<td align="left">fork</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>변경 = 내 파일 − HEAD</strong> ↔ "직전 블록 해시가 이 블록의 부모" — 둘 다 "기준 + 차이"라는 같은 뼈대</li>
+<li><strong>force push</strong> ↔ 체인 재구성(reorg) — 공유된 이력을 뒤에서 바꿔치우는 동작</li>
+<li><strong>"두 목록을 같은 것이라고 부를 수 있는가"</strong> ↔ 블록체인의 합의(consensus) 문제</li>
+</ul>
+<p><strong>다른 점</strong></p>
+<ul>
+<li>Git에는 합의 장치가 없다. 원격 저장소가 기준이다.</li>
+<li>rebase / force push로 이력을 되쓸 수 있지만, 블록체인은 프로토콜상 비용을 치러야 한다.</li>
+<li>Git의 해시는 내용 확인용으로 싸게 계산되지만, 블록체인의 해시는 위조 방지용으로 비싸게 계산된다.</li>
+</ul>
+<blockquote>
+<p>한 줄로: Git은 해시 사슬과 분산 사본으로 만든 구조다. 다만 합의 장치가 없어서, 원격 저장소가 유일한 심판이다.</p>
+</blockquote>
                 
               
               

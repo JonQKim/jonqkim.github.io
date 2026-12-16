@@ -24,7 +24,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h1 id="1%EC%9E%A5-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC">1장. 버전 관리</h1>
 <h3 id="%EB%B2%84%EC%A0%84%EC%9D%84-%EB%A7%8C%EB%93%A4%EC%96%B4%EC%84%9C-%EB%A1%9C%EC%BB%AC-%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90-%EB%B0%98%EC%98%81%ED%95%98%EA%B8%B0">버전을 만들어서 로컬 저장소에 반영하기</h3>
 </section>
@@ -44,7 +44,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-110">1.1 버전과 변경 (1/10)</h3>
 <h2 id="%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC%EB%9E%80">버전 관리란</h2>
 <p>버전 관리 시스템으로서 Git의 기본 개념을 다룬다.</p>
@@ -70,12 +70,12 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-210">1.1 버전과 변경 (2/10)</h3>
 <h2 id="%EB%B2%84%EC%A0%84">버전</h2>
 <p>버전은 한 시점의 파일 전체 내용을 가리킨다.</p>
 <ul>
-<li>각 커밋은 이전 **부모 커밋(parent)**을 가리키고, 그 뒤에 이어진 **자손 커밋(child)**이 이 연결 관계를 잇는다.</li>
+<li>각 커밋은 이전 <strong>부모 커밋(parent)</strong> 을 가리키고, 그 뒤에 이어진 <strong>자손 커밋(child)</strong> 이 이 연결 관계를 잇는다.</li>
 <li>이 관계를 모아 그린 것이 <strong>커밋 그래프</strong>다.</li>
 </ul>
 </section>
@@ -95,7 +95,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-310">1.1 버전과 변경 (3/10)</h3>
 <h2 id="sha-%ED%95%B4%EC%8B%9C">SHA 해시</h2>
 <p>식별자는 파일 내용에서 자동으로 생성된 40자리 SHA 해시다.</p>
@@ -125,13 +125,16 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-410">1.1 버전과 변경 (4/10)</h3>
 <h2 id="%ED%83%9C%EA%B7%B8">태그</h2>
 <p>SHA 해시는 사람이 기억하기 어렵다. 중요한 버전에 <code>v1.0.0</code>처럼 고정된 이름표를 붙이는 기능이 **태그(tag)**다.</p>
 <ul>
-<li>한 번 지정한 commit에 고정되는 특성을 가진다. 같은 이름표이나  commit을 따라 움직이는 브랜치와의 차이는 2장에서 다룬다.</li>
+<li>한 번 지정한 commit에 고정되는 특성을 가진다. 같은 이름표이나  commit을 따라 움직이는 브랜치와 다른 점이다.</li>
 </ul>
+<blockquote>
+<p>태그와 브랜치의 차이는 2장에서 다룬다.</p>
+</blockquote>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -149,7 +152,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-510">1.1 버전과 변경 (5/10)</h3>
 <h2 id="head">HEAD</h2>
 <p>현재 작업의 기준이 되는 commit을 <code>HEAD</code>가 가리킨다.</p>
@@ -158,7 +161,7 @@ section pre code {
 <li>현재 commit은 그 브랜치가 가리키는 commit이다.</li>
 </ul>
 <blockquote>
-<p>브랜치와 HEAD의 연결은 2장에서 다룬다.</p>
+<p>HEAD 와 브랜치의 연결은 2장에서 다룬다.</p>
 </blockquote>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="default" data-style="section pre {
@@ -177,7 +180,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-610">1.1 버전과 변경 (6/10)</h3>
 <h2 id="%EB%B3%80%EA%B2%BD">변경</h2>
 <p>편집 중인 파일들과 현재 commit을 비교한 차이다.</p>
@@ -202,7 +205,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-710">1.1 버전과 변경 (7/10)</h3>
 <h2 id="git-status%EA%B0%80-%EB%B3%B4%EC%97%AC%EC%A3%BC%EB%8A%94-%EC%83%81%ED%83%9C">git status가 보여주는 상태</h2>
 <table>
@@ -248,7 +251,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-810">1.1 버전과 변경 (8/10)</h3>
 <h2 id="staging%EC%9D%80-%EB%8B%A4%EC%9D%8C-commit%EC%9D%84-%EC%A4%80%EB%B9%84%ED%95%98%EB%8A%94-%EC%98%81%EC%97%AD%EC%9D%B4%EB%8B%A4">staging은 다음 commit을 준비하는 영역이다</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>작업 디렉터리  →  staging 영역  →  commit (버전)
@@ -278,7 +281,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-910">1.1 버전과 변경 (9/10)</h3>
 <h2 id="diff%EB%8F%84-%EB%B9%84%EA%B5%90-%EB%8C%80%EC%83%81%EC%9D%B4-%EB%8B%A4%EB%A5%B4%EB%8B%A4">diff도 비교 대상이 다르다</h2>
 <table>
@@ -319,7 +322,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="11-%EB%B2%84%EC%A0%84%EA%B3%BC-%EB%B3%80%EA%B2%BD-1010">1.1 버전과 변경 (10/10)</h3>
 <h2 id="gitignore">.gitignore</h2>
 <ul>
@@ -344,9 +347,9 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h2 id="12-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-actions">1.2 버전 관리 Actions</h2>
-<p><strong>확인 · 반영 · 취소 · 태그 · 과거 보기</strong>의 다섯 가지 동작으로 정리된다.</p>
+<p><strong>이동 · 확인 · 반영 · 취소 · 태그</strong></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -364,11 +367,17 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="12-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-actions-17">1.2 버전 관리 Actions (1/7)</h3>
-<h2 id="%ED%99%95%EC%9D%B8--git-status--git-diff">확인 — git status / git diff</h2>
-<p>내 파일과 기준(HEAD)을 비교해 변경을 감지한다.</p>
-<p>commit 직후나 다른 브랜치·커밋으로 이동(<code>switch</code>/<code>checkout</code>)한 직후에는 양쪽이 일치하므로 <code>status</code>가 비어 있다. 이 상태를 <strong>clean</strong>이라고 한다.</p>
+<h2 id="%EC%9D%B4%EB%8F%99--git-switch---detach-sha">이동 — git switch --detach SHA</h2>
+<p>기준(HEAD)을 이동한다.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git switch --detach &lt;SHA 또는 태그&gt;  <span class="hljs-comment"># 과거 시점 보기 (예: v1.0.0)</span>
+$ git switch --detach &lt;원래 SHA&gt;       <span class="hljs-comment"># 돌아오기</span>
+</code></pre>
+<ul>
+<li>브랜치는 옮겨지지 않고, HEAD가 해당 commit을 직접 가리킨다.</li>
+<li>구 <code>git checkout &lt;SHA&gt;</code>도 같은 동작이며, 최신 Git에서는 <code>switch --detach</code>를 권장한다.</li>
+</ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -386,17 +395,11 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="12-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-actions-27">1.2 버전 관리 Actions (2/7)</h3>
-<h2 id="%EB%B0%98%EC%98%81--git-commit">반영 — git commit</h2>
-<p>staging 영역에 추가한 파일 트리를 가지고 <strong>새 버전</strong>(snapshot)을 만든다.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>A (최초 commit) → B (다음 commit) → C (현재 현재 commit)
-</code></pre>
-<ul>
-<li>새 commit이 현재 작업의 새 기준이 된다.</li>
-<li>직전 현재 commit을 부모로 기록하므로 <strong>커밋 그래프</strong>에 새 노드가 이어진다.</li>
-<li>SHA가 붙어야 그 내용을 지정해 되돌릴 수 있다.</li>
-</ul>
+<h2 id="%ED%99%95%EC%9D%B8--git-status--git-diff">확인 — git status / git diff</h2>
+<p>내 파일과 기준(HEAD)을 비교해 변경을 감지한다.</p>
+<p>commit 직후나 다른 브랜치·커밋으로 이동(<code>switch</code>)한 직후에는 양쪽이 일치하므로 <code>status</code>가 비어 있다. 이 상태를 <strong>clean</strong>이라고 한다.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -414,16 +417,17 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="12-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-actions-37">1.2 버전 관리 Actions (3/7)</h3>
-<h2 id="commit%EC%9D%80-%EC%88%98%EC%A0%95%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8B%A4">commit은 수정할 수 있다</h2>
-<p>commit된 버전은 원칙적으로 불변이지만, 마지막 commit은 고칠 수 있다.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git commit --amend -m <span class="hljs-string">&quot;새로운 메시지&quot;</span>
+<h2 id="%EB%B0%98%EC%98%81--git-commit">반영 — git commit</h2>
+<p>staging 영역에 추가한 파일 트리를 가지고 <strong>새 버전</strong>(snapshot)을 만든다.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>A (최초 commit) → B (다음 commit) → C (현재 현재 commit)
 </code></pre>
-<p>amend는 새 SHA를 만들어 기존 SHA를 대체한다.</p>
-<blockquote>
-<p>아예 이전으로 돌아가 다시 commit하는 방법은 2장 <strong>reset 옵션과 재커밋</strong>에서 다룬다.</p>
-</blockquote>
+<ul>
+<li>새 commit이 현재 작업의 새 기준이 된다.</li>
+<li>직전 현재 commit을 부모로 기록하므로 <strong>커밋 그래프</strong>에 새 노드가 이어진다.</li>
+<li>SHA가 붙어야 그 내용을 지정해 되돌릴 수 있다.</li>
+</ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -441,17 +445,16 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="12-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-actions-47">1.2 버전 관리 Actions (4/7)</h3>
-<h2 id="%EC%B7%A8%EC%86%8C--git-restore">취소 — git restore</h2>
-<p>마음에 들지 않는 변경을 작업 파일에서 되돌린다.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git restore --<span class="hljs-built_in">source</span>=HEAD &lt;file&gt;
+<h2 id="commit%EC%9D%80-%EC%88%98%EC%A0%95%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8B%A4">commit은 수정할 수 있다</h2>
+<p>commit된 버전은 원칙적으로 불변이지만, 마지막 commit은 고칠 수 있다.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git commit --amend -m <span class="hljs-string">&quot;새로운 메시지&quot;</span>
 </code></pre>
-<ul>
-<li>아직 commit되지 않은 변경이 사라진다.</li>
-<li>추적하지 않는 파일까지 지우려면 <code>git clean -f</code>를 쓴다.</li>
-<li>최신 Git에서는 <code>git checkout -- &lt;file&gt;</code> 대신 <code>git restore</code>를 쓴다.</li>
-</ul>
+<p>amend는 새 SHA를 만들어 기존 SHA를 대체한다.</p>
+<blockquote>
+<p>아예 이전으로 돌아가 다시 commit하는 방법은 2장 <strong>reset 옵션과 재커밋</strong>에서 다룬다.</p>
+</blockquote>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -469,11 +472,17 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="12-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-actions-57">1.2 버전 관리 Actions (5/7)</h3>
-<h2 id="%EC%B7%A8%EC%86%8C%EB%8A%94-%EB%90%98%EB%8F%8C%EB%A6%B4-%EC%88%98-%EC%97%86%EB%8B%A4">취소는 되돌릴 수 없다</h2>
-<p>commit되지 않은 수정은 Git이 기록한 적이 없으므로 복구할 수 없다.</p>
-<p>commit을 자주 하는 이유는 되돌아갈 지점을 SHA로 남기기 위해서다.</p>
+<h2 id="%EC%B7%A8%EC%86%8C--git-restore">취소 — git restore</h2>
+<p>마음에 들지 않는 변경을 작업 파일에서 되돌린다.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git restore --<span class="hljs-built_in">source</span>=HEAD &lt;file&gt;
+</code></pre>
+<ul>
+<li>아직 commit되지 않은 변경이 사라진다.</li>
+<li>추적하지 않는 파일까지 지우려면 <code>git clean -f</code>를 쓴다.</li>
+<li>최신 Git에서는 <code>git checkout -- &lt;file&gt;</code> 대신 <code>git restore</code>를 쓴다.</li>
+</ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -491,18 +500,11 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="12-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-actions-67">1.2 버전 관리 Actions (6/7)</h3>
-<h2 id="%ED%83%9C%EA%B7%B8--git-tag">태그 — git tag</h2>
-<p>중요한 commit에 고정된 이름표를 붙인다.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git tag v1.0.0                 <span class="hljs-comment"># lightweight: 이름표만 붙임</span>
-$ git tag -a v1.0.0 -m <span class="hljs-string">&quot;v1.0.0&quot;</span>  <span class="hljs-comment"># annotated: 작성자·시각·메시지 포함 (release 권장)</span>
-$ git show v1.0.0                <span class="hljs-comment"># 태그가 가리키는 commit 확인</span>
-</code></pre>
-<ul>
-<li>release 표시에는 작성자·시각·메시지가 객체로 남는 <strong>annotated tag</strong>를 권장한다.</li>
-<li><strong>GitHub Release</strong>는 이 태그를 바탕으로 제목·릴리스 노트·소스코드 아카이브·빌드 파일 첨부를 제공하는 GitHub의 추가 기능이다. (태그는 Git의 이름표, Release는 그 이름표를 중심으로 한 배포 정보)</li>
-</ul>
+<h2 id="%EC%B7%A8%EC%86%8C%EB%8A%94-%EB%90%98%EB%8F%8C%EB%A6%B4-%EC%88%98-%EC%97%86%EB%8B%A4">취소는 되돌릴 수 없다</h2>
+<p>commit되지 않은 수정은 Git이 기록한 적이 없으므로 복구할 수 없다.</p>
+<p>commit을 자주 하는 이유는 되돌아갈 지점을 SHA로 남기기 위해서다.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-theme="default" data-style="section pre {
   background: #f5f5f5 !important;
@@ -520,16 +522,17 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="12-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-actions-77">1.2 버전 관리 Actions (7/7)</h3>
-<h2 id="%EA%B3%BC%EA%B1%B0-%EB%B3%B4%EA%B8%B0--git-switch---detach-sha">과거 보기 — git switch --detach SHA</h2>
-<p>파일을 그 시점의 내용으로 바꿔 보여준다.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git switch --detach &lt;SHA 또는 태그&gt;  <span class="hljs-comment"># 과거 시점 보기 (예: v1.0.0)</span>
-$ git switch --detach &lt;원래 SHA&gt;       <span class="hljs-comment"># 돌아오기</span>
+<h2 id="%ED%83%9C%EA%B7%B8--git-tag">태그 — git tag</h2>
+<p>중요한 commit에 고정된 이름표를 붙인다.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git tag v1.0.0                 <span class="hljs-comment"># lightweight: 이름표만 붙임</span>
+$ git tag -a v1.0.0 -m <span class="hljs-string">&quot;v1.0.0&quot;</span>  <span class="hljs-comment"># annotated: 작성자·시각·메시지 포함 (release 권장)</span>
+$ git show v1.0.0                <span class="hljs-comment"># 태그가 가리키는 commit 확인</span>
 </code></pre>
 <ul>
-<li>확인만 하는 동작이라 작업 중인 브랜치는 옮겨지지 않는다.</li>
-<li>구 <code>git checkout &lt;SHA&gt;</code>도 같은 동작이며, 최신 Git에서는 <code>switch --detach</code>를 권장한다.</li>
+<li>release 표시에는 작성자·시각·메시지가 객체로 남는 <strong>annotated tag</strong>를 권장한다.</li>
+<li><strong>GitHub Release</strong>는 이 태그를 바탕으로 제목·릴리스 노트·소스코드 아카이브·빌드 파일 첨부를 제공하는 GitHub의 추가 기능이다. (태그는 Git의 이름표, Release는 그 이름표를 중심으로 한 배포 정보)</li>
 </ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-theme="default" data-style="section pre {
@@ -548,7 +551,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h3 id="13-%EB%84%A4-%EC%A4%84-%EC%9A%94%EC%95%BD-11">1.3 네 줄 요약 (1/1)</h3>
 <h2 id="%EB%84%A4-%EC%A4%84-%EC%9A%94%EC%95%BD">네 줄 요약</h2>
 <table>
@@ -560,6 +563,11 @@ section pre code {
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align:left">이동</td>
+<td style="text-align:left">HEAD를 다른 commit으로 옮기기</td>
+<td style="text-align:left"><code>git switch --detach &lt;SHA 또는 태그&gt;</code></td>
+</tr>
 <tr>
 <td style="text-align:left">확인</td>
 <td style="text-align:left">변경 = 내 파일 − HEAD</td>
@@ -580,11 +588,6 @@ section pre code {
 <td style="text-align:left">중요한 버전에 고정 이름표 붙이기</td>
 <td style="text-align:left"><code>git tag</code> / <code>git tag -a</code></td>
 </tr>
-<tr>
-<td style="text-align:left">과거 보기</td>
-<td style="text-align:left">기준과 다른 commit의 파일 보기</td>
-<td style="text-align:left"><code>git switch --detach &lt;SHA 또는 태그&gt;</code></td>
-</tr>
 </tbody>
 </table>
 </section>
@@ -604,7 +607,7 @@ section pre code {
 section pre code {
   color: #1f2328 !important;
   background: transparent !important;
-};" data-marpit-pagination-total="22">
+};" data-marpit-pagination-total="21">
 <h2 id="%EB%B6%80%EB%A1%9D-reflog--%EC%9E%83%EC%96%B4%EB%B2%84%EB%A6%B0-commit-%EB%90%98%EC%B0%BE%EA%B8%B0">부록: reflog — 잃어버린 commit 되찾기</h2>
 <p><code>git log</code>가 버전 목록의 역사라면, <code>git reflog</code>는 <strong>HEAD가 어디에 있었는지</strong>의 역사다.</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ git reflog
@@ -614,30 +617,6 @@ f4e5d6c HEAD@{1}: commit: 로그인 기능 추가
 <ul>
 <li>reset으로 사라진 commit도 reflog에서 SHA를 찾아 <code>git reset --hard &lt;SHA&gt;</code>로 되돌릴 수 있다.</li>
 <li>다만 로컬에만 기록되고 일정 기간(기본 90일)이 지나면 삭제되며, commit되지 않은 변경은 되찾을 수 없다.</li>
-</ul>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="default" data-style="section pre {
-  background: #f5f5f5 !important;
-  border: 1px solid #d0d7de;
-  border-radius: 6px;
-}
-section pre code {
-  color: #1f2328 !important;
-  background: transparent !important;
-}" lang="en-US" data-marpit-pagination="22" style="--paginate:true;--theme:default;--style:section pre {
-  background: #f5f5f5 !important;
-  border: 1px solid #d0d7de;
-  border-radius: 6px;
-}
-section pre code {
-  color: #1f2328 !important;
-  background: transparent !important;
-};" data-marpit-pagination-total="22">
-<h2 id="%EB%8B%A4%EC%9D%8C-%EC%9E%A5">다음 장</h2>
-<ul>
-<li>브랜치와 HEAD의 실제 연결</li>
-<li>기준 이동(reset)의 옵션</li>
-<li>충돌하는 변경을 두고 이동할 때의 처리</li>
 </ul>
 </section>
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o),l=Symbol();let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[l];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();a()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[l]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();

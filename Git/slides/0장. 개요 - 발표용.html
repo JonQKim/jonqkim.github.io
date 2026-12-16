@@ -53,19 +53,19 @@ section pre code {
 <h3 id="01-%EC%82%AC%EB%A1%80-14---%EC%A0%84%EC%B2%B4-%ED%9D%90%EB%A6%84">0.1 사례 (1/4) - 전체 흐름</h3>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-mermaid">%%{init: { 'gitGraph': { 'mainBranchName': 'origin/main' } } }%%
 gitGraph
-   commit id: &quot;a1b2&quot;
-   commit id: &quot;c3d4&quot;
+   commit id: &quot;a1b2&quot; tag: &quot;① 커밋&quot;
+   commit id: &quot;c3d4&quot; tag: &quot;② 커밋 그래프&quot;
    branch main order: 2
    checkout main
-   commit id: &quot;f1a2&quot; tag: &quot;main 직접 반영&quot;
+   commit id: &quot;f1a2&quot; tag: &quot;③ 브랜치 · main 직접 반영&quot;
    branch feature/login order: 1
    checkout feature/login
    commit id: &quot;e5f6&quot; tag: &quot;작업 파일 수정 &amp; commit&quot;
    checkout main
    merge feature/login tag: &quot;fast-forward&quot;
    checkout origin/main
-   commit id: &quot;7a8b&quot; tag: &quot;타인&quot;
-   commit id: &quot;9c0d&quot; tag: &quot;타인&quot;
+   commit id: &quot;7a8b&quot; tag: &quot;④ 원격(타인)&quot;
+   commit id: &quot;9c0d&quot; tag: &quot;⑤ origin/main&quot;
    checkout main
    merge origin/main id: &quot;b4e1&quot; tag: &quot;merge&quot;
    checkout origin/main
@@ -93,11 +93,11 @@ section pre code {
 ;" data-marpit-pagination-total="8">
 <h3 id="01-%EC%82%AC%EB%A1%80-14---%EA%B7%B8%EB%A6%BC-%EC%9D%BD%EB%8A%94-%EB%B2%95">0.1 사례 (1/4) - 그림 읽는 법</h3>
 <ul>
-<li><strong>커밋 (노드)</strong>: Git의 모든 수정 단위. 각 커밋은 부모 커밋을 가리킨다.</li>
-<li><strong>커밋 그래프 (연결선)</strong>: 커밋과 부모의 연결 관계 전체.</li>
-<li><strong>브랜치 (가로선)</strong>: 작업의 병행 수행과 병합을 위한 흐름.</li>
-<li><strong>분산 저장소</strong>: 원격에 push된 이력 전체를 로컬에도 복제해 둔다.</li>
-<li><strong><code>origin/main</code></strong>: 마지막 <code>fetch</code>로 확인한 원격 <code>main</code>의 끝 커밋을 가리키는 로컬 이름표.</li>
+<li><strong>① 커밋 (노드)</strong>: Git의 모든 수정 단위. 각 커밋은 부모 커밋을 가리킨다.</li>
+<li><strong>② 커밋 그래프 (연결선)</strong>: 커밋과 부모의 연결 관계 전체.</li>
+<li><strong>③ 브랜치 (가로선)</strong>: 작업의 병행 수행과 병합을 위한 흐름.</li>
+<li><strong>④ 분산 저장소</strong>: 원격에 push된 이력 전체를 로컬에도 복제해 둔다.</li>
+<li><strong>⑤ <code>origin/main</code></strong>: 마지막 <code>fetch</code>로 확인한 원격 <code>main</code>의 끝 커밋을 가리키는 로컬 이름표.</li>
 </ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-theme="default" data-style="section pre {
